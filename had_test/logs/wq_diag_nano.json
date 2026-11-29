@@ -1,0 +1,34 @@
+{
+  "impl": "nano",
+  "mamba_ssm": "/home/m314510193/GithubMamba3Train/RTX6000_mamba3/mamba_ssm",
+  "bf16": {
+    "lambada_ppl": 31.746170559089638,
+    "lambada_acc": 0.346206093537745,
+    "fineweb_ppl": 16.77804108970083
+  },
+  "BC_bias_int4": {
+    "lambada_ppl": 20.780513195450144,
+    "lambada_acc": 0.48360178536774695,
+    "fineweb_ppl": 54.1035949217579
+  },
+  "BC_bias_int8": {
+    "lambada_ppl": 32.080945615714434,
+    "lambada_acc": 0.34348922957500483,
+    "fineweb_ppl": 16.78624400172703
+  },
+  "BC_bias_zero": {
+    "lambada_ppl": 514728.88605220703,
+    "lambada_acc": 0.0,
+    "fineweb_ppl": 1051.238543859901
+  },
+  "BC_norm_int4": {
+    "lambada_ppl": 26.820920943939072,
+    "lambada_acc": 0.3790025228022511,
+    "fineweb_ppl": 16.881613453133845
+  },
+  "mimo_xz_int4": {
+    "lambada_ppl": 37.97214946581078,
+    "lambada_acc": 0.32621773724044245,
+    "fineweb_ppl": 17.581276978480766
+  }
+}

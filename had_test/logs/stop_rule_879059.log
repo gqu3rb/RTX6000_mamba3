@@ -1,0 +1,7 @@
+NVIDIA H200, 580.65.06
+saved /home/m314510193/GithubMamba3Train/mamba3_training/hf_export/mamba3_187m_B/tokens-0.5B: n_layer=12, d_model=768, d_intermediate=1264, 187.29M parameters, 183 tensors
+N = 0.5B
+rule 1: undecidable (needs the N/2 and N/4 checkpoints)
+rule 2: NOT fulfilled; failing taps: ['B_raw', 'B_rope', 'C_normed', 'C_raw', 'C_rope', 'mlp_gate', 'mlp_silu', 'mlp_up', 'norm_f_out', 'resid_final', 'x', 'x_post_mimo', 'z', 'z_post_silu']
+rule 3: not evaluated
+continue training

@@ -1,0 +1,139 @@
+NVIDIA H200, 580.65.06, 1980 MHz
+node: 25a-hgpn022
+torch branch: had_test_rtx6000 72c1ba9
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+1 delta 0.549 quant 3.1835
+8 delta 0.7149 quant 4.4772
+32 delta 0.916 quant 5.1774
+USDT:2026-11-25 02:46:44 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:46:45 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:46:45 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:46:45 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:46:46 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:46:47 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:46:48 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:46:48 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:46:48 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:46:48 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:46:50 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:46:50 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:46:50 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:46:50 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:46:51 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:46:52 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:46:52 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:46:52 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:46:53 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:46:53 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:46:54 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:46:54 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:46:55 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:46:55 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:46:56 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:46:56 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:46:57 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:46:57 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:46:58 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:46:58 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:46:59 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:46:59 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:00 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:00 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:01 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:01 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:02 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:02 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:03 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:03 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:03 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:03 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:05 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:05 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:05 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:06 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:06 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:07 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:07 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:07 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:08 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:09 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:09 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:09 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:10 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:10 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:11 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:11 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:12 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:12 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:13 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:13 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:14 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:14 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:15 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:15 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:16 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:16 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:17 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:17 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:18 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:18 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:18 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:19 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:20 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:20 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:20 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:21 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:22 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:22 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-25 02:47:22 3628928:3628928 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-25 02:47:22 3628928:3628928 SyncActivityProfilerHandler.cpp:59] profiler_stop
+NVIDIA H200 node 25a-hgpn022  empty kernel (isolated): 1.15 us
+B=1: w8 3.132  noh 6.316  had 6.863 ms;  Delta 549.0 us (sum of taps 504.5),  Q 3183.5 us (sum of taps 3100.1)
+B=8: w8 4.062  noh 8.539  had 9.254 ms;  Delta 714.9 us (sum of taps 444.2),  Q 4477.2 us (sum of taps 4405.5)
+B=32: w8 5.286  noh 10.464  had 11.379 ms;  Delta 916.0 us (sum of taps 860.2),  Q 5177.4 us (sum of taps 5248.4)
+
+kernels per step (B=1): w8 1354, noh 3538, had 3828
+
+transforms (in-model cost per step, share of the total)
+tap                  shape B=1          dtype    n  kern  B=1:us   %     B=8:us   %     B=32:us   %    us/kern  iso us/call: row B=1 B=8 B=32
+x                    [1, 1, 24, 64]     float32  12   12     5.4   1.0    -5.5  -0.8    12.6   1.4    0.45       1.17  1.20  1.28  1.55
+z                    [1, 1, 24, 64]     float32  12   12     6.5   1.2   -12.8  -1.8    17.9   2.0    0.54       1.13  1.21  1.27  1.55
+B_raw                [1, 1, 4, 1, 128]  float32  12   12    36.5   6.6    24.6   3.4     7.1   0.8    3.04       1.19  1.19  1.27  1.31
+C_raw                [1, 1, 4, 1, 128]  float32  12   12    12.1   2.2    -3.7  -0.5    11.1   1.2    1.01       1.16  1.19  1.27  1.31
+ADT                  [1, 1, 24]         float32  12   24    40.6   7.4    31.6   4.4   123.7  13.5    1.69       4.17  4.14  4.54 10.43
+C_normed             [1, 1, 4, 1, 128]  float32  12   24    28.0   5.1    46.0   6.4    28.1   3.1    1.17       2.30  2.37  2.51  2.60
+B_rope               [1, 1, 4, 24, 128] float32  12   12    36.4   6.6    13.8   1.9    33.6   3.7    3.03       1.19  1.29  1.58  3.01
+C_rope               [1, 1, 4, 24, 128] float32  12   12    -1.0  -0.2    -9.7  -1.4    48.2   5.3   -0.08       1.16  1.31  1.58  3.00
+x_post_mimo          [1, 1, 4, 24, 64]  float32  12   12    -5.1  -0.9    58.5   8.2    58.3   6.4   -0.43       1.17  1.27  1.55  2.96
+ssm_mimo_ver_out     [1, 1, 4, 24, 64]  float32  12   12    17.6   3.2     0.8   0.1    49.2   5.4    1.47       1.13  1.26  1.55  2.96
+z_post_silu          [1, 1, 4, 24, 64]  float32  12   24    13.0   2.4    26.5   3.7    56.9   6.2    0.54       2.28  2.51  3.08  5.91
+y_mimo_ver_ew_mult   [1, 1, 4, 24, 64]  float32  12   24    20.8   3.8    39.2   5.5    81.9   8.9    0.87       2.25  2.55  3.09  5.90
+y_pre_outproj        [1, 1, 1536]       float32  12   12    44.4   8.1   -41.0  -5.7   -60.9  -6.7    3.70       2.38  2.38  2.41  2.46
+mlp_up               [1, 1, 1280]       bfloat16 12   12    45.5   8.3    65.6   9.2    65.4   7.1    3.79       4.39  4.38  4.63  5.14
+mlp_gate             [1, 1, 1280]       bfloat16 12   12    46.0   8.4    13.3   1.9    49.3   5.4    3.83       4.38  4.39  4.64  5.14
+mlp_silu             [1, 1, 1280]       bfloat16 12   48   131.3  23.9   175.1  24.5   208.0  22.7    2.73      10.13 10.13 14.34 15.38
+mlp_act              [1, 1, 1280]       bfloat16 12   12    46.4   8.4    21.9   3.1    55.8   6.1    3.86       4.38  4.39  4.63  5.14
+resid_final          [1, 1, 768]        bfloat16  1    1   -10.5  -1.9    17.0   2.4     4.2   0.5   -10.45       2.26  2.26  2.31  2.34
+norm_f_out           [1, 1, 768]        bfloat16  1    1    -9.3  -1.7   -17.2  -2.4     9.8   1.1   -9.26       2.26  2.25  2.13  2.17
+
+quantizers (in-model cost per step, share of the total)
+tap                  shape B=1          dtype    n  kern  B=1:us   %     B=8:us   %     B=32:us   %    us/kern  iso us/call: row B=1 B=8 B=32
+x                    [1, 1, 24, 64]     float32  12  120   174.8   5.5   223.7   5.0   271.5   5.2    1.46      12.95 15.98 17.75 20.19
+z                    [1, 1, 24, 64]     float32  12  120   168.8   5.3   245.6   5.5   277.1   5.4    1.41      12.88 15.98 17.75 20.19
+B_raw                [1, 1, 4, 1, 128]  float32  12  120   161.3   5.1   204.0   4.6   240.9   4.7    1.34      13.09 15.68 16.06 17.53
+C_raw                [1, 1, 4, 1, 128]  float32  12  120   160.7   5.0   203.4   4.5   239.0   4.6    1.34      13.03 15.68 16.01 17.52
+ADT                  [1, 1, 24]         float32  12  120   130.1   4.1   196.5   4.4   217.6   4.2    1.08      13.08 13.02 14.41 16.02
+C_normed             [1, 1, 4, 1, 128]  float32  12  120   161.5   5.1   210.2   4.7   239.8   4.6    1.35      13.03 15.68 16.01 17.52
+B_rope               [1, 1, 4, 24, 128] float32  12  120   200.1   6.3   256.4   5.7   284.3   5.5    1.67      13.09 17.32 18.88 21.53
+C_rope               [1, 1, 4, 24, 128] float32  12  120   189.9   6.0   239.5   5.3   276.6   5.3    1.58      13.05 17.27 18.88 21.52
+x_post_mimo          [1, 1, 4, 24, 64]  float32  12  132   194.8   6.1   310.2   6.9   391.1   7.6    1.48      13.01 16.48 22.21 28.39
+ssm_mimo_ver_out     [1, 1, 4, 24, 64]  float32  12  120   183.6   5.8   289.4   6.5   372.4   7.2    1.53      12.88 16.48 22.21 28.53
+z_post_silu          [1, 1, 4, 24, 64]  float32  12  132   205.8   6.5   308.2   6.9   401.5   7.8    1.56      12.95 16.66 22.26 28.33
+y_mimo_ver_ew_mult   [1, 1, 4, 24, 64]  float32  12  120   175.4   5.5   292.4   6.5   371.9   7.2    1.46      12.88 16.48 22.21 28.44
+y_pre_outproj        [1, 1, 1536]       float32  12  120   174.7   5.5   259.6   5.8   336.5   6.5    1.46      15.98 15.98 17.75 20.18
+mlp_up               [1, 1, 1280]       bfloat16 12  144   206.3   6.5   261.5   5.8   320.9   6.2    1.43      18.82 18.85 21.38 23.39
+mlp_gate             [1, 1, 1280]       bfloat16 12  144   202.2   6.4   278.0   6.2   324.3   6.3    1.40      18.84 18.82 21.37 23.40
+mlp_silu             [1, 1, 1280]       bfloat16 12  144   189.6   6.0   286.4   6.4   317.3   6.1    1.32      18.81 18.84 21.37 23.39
+mlp_act              [1, 1, 1280]       bfloat16 12  144   202.9   6.4   294.1   6.6   317.5   6.1    1.41      18.85 18.82 21.37 23.39
+resid_final          [1, 1, 768]        bfloat16  1   12     6.9   0.2    14.9   0.3    23.3   0.5    0.58      19.08 19.11 20.52 21.96
+norm_f_out           [1, 1, 768]        bfloat16  1   12    10.6   0.3    31.5   0.7    24.7   0.5    0.88      19.11 19.08 18.03 21.96

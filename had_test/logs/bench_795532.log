@@ -1,0 +1,30 @@
+NVIDIA H200, 580.65.06, 1980 MHz
+node: 25a-hgpn004
+nano branch: nano 9d570f0
+torch branch: had_test_rtx6000 72c1ba9
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+1 {'bf16': 1.0186}
+2 {'bf16': 1.1174}
+4 {'bf16': 1.1261}
+8 {'bf16': 1.1944}
+16 {'bf16': 1.1231}
+32 {'bf16': 1.2989}
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+1 {'bf16': 2.0842, 'noh': 6.3816, 'had': 6.8819, 'had_minus_noh': 0.5037}
+2 {'bf16': 2.7289, 'noh': 7.8991, 'had': 8.5595, 'had_minus_noh': 0.6608}
+4 {'bf16': 2.781, 'noh': 8.0958, 'had': 8.7917, 'had_minus_noh': 0.6957}
+8 {'bf16': 2.9843, 'noh': 8.5978, 'had': 9.3056, 'had_minus_noh': 0.7078}
+16 {'bf16': 3.3783, 'noh': 9.4707, 'had': 10.2123, 'had_minus_noh': 0.741}
+32 {'bf16': 4.1956, 'noh': 10.5266, 'had': 11.4343, 'had_minus_noh': 0.9071}
+USDT:2026-11-18 06:27:40 1603600:1603600 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-18 06:27:41 1603600:1603600 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-18 06:27:49 1603600:1603600 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-18 06:27:50 1603600:1603600 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{'noh': {'gpu_ms_per_step': 6.309568549999836, 'hadamard_kernel_ms_per_step': 0.0, 'kernels_per_step': 3538.0, 'hadamard_kernels_per_step': 0.0}, 'had': {'gpu_ms_per_step': 6.8171598500007935, 'hadamard_kernel_ms_per_step': 0.429363550000058, 'kernels_per_step': 3828.0, 'hadamard_kernels_per_step': 242.0}}
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+1 {'bf16': 1.0155}
+2 {'bf16': 1.1144}
+4 {'bf16': 1.1239}
+8 {'bf16': 1.1929}
+16 {'bf16': 1.2729}
+32 {'bf16': 1.4459}

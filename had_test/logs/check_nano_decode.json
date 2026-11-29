@@ -1,0 +1,11 @@
+{
+  "impl": "nano_decode",
+  "mamba_ssm": "/home/m314510193/GithubMamba3Train/RTX6000_mamba3/mamba_ssm",
+  "gpu": "NVIDIA H200",
+  "decode_vs_prefill": {
+    "max_abs": 0.5,
+    "mean_abs": 0.05447119101881981,
+    "ref_std": 4.686183452606201,
+    "top1_agree": 0.966796875
+  }
+}

@@ -1,0 +1,46 @@
+NVIDIA H200, 580.65.06
+torch branch: had_test_rtx6000 72c1ba9
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+self-check 0.00010061264038085938
+had {'ppl': 17.091538777560913, 'rel_se_ppl': 0.03309799765136789, 'seconds': 17.188702821731567}
+fused {'ppl': 18.11323532957103, 'rel_se_ppl': 0.03465237927051063, 'seconds': 14.829577684402466}
+noh {'ppl': 18.817006294778, 'rel_se_ppl': 0.03518452289116531, 'seconds': 14.766993761062622}
+{
+  "gpu": "NVIDIA H200",
+  "n_seq": 64,
+  "tokens_scored": 131072,
+  "fused_vs_noh_fp32_max_abs_logit": 0.00010061264038085938,
+  "had": {
+    "ppl": 17.091538777560913,
+    "rel_se_ppl": 0.03309799765136789,
+    "seconds": 17.188702821731567
+  },
+  "fused": {
+    "ppl": 18.11323532957103,
+    "rel_se_ppl": 0.03465237927051063,
+    "seconds": 14.829577684402466
+  },
+  "noh": {
+    "ppl": 18.817006294778,
+    "rel_se_ppl": 0.03518452289116531,
+    "seconds": 14.766993761062622
+  },
+  "fused_vs_had": {
+    "ppl_improve": 0.05977791498513163,
+    "mean_dnll": 0.05805937200784683,
+    "se_paired": 0.0042323487577318455,
+    "se_unpaired": 0.047919357650507685,
+    "z_paired": 13.718002776066447,
+    "z_unpaired": 1.2116058072249998,
+    "frac_seqs_had_better": 1.0
+  },
+  "noh_vs_had": {
+    "ppl_improve": 0.10095448629133474,
+    "mean_dnll": 0.09617751836776733,
+    "se_paired": 0.004788357706270313,
+    "se_unpaired": 0.04830557006814939,
+    "z_paired": 20.085700414950978,
+    "z_unpaired": 1.991023358839991,
+    "frac_seqs_had_better": 1.0
+  }
+}

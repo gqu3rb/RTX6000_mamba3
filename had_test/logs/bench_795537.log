@@ -1,0 +1,37 @@
+NVIDIA H200, 580.65.06, 1980 MHz
+node: 25a-hgpn001
+nano branch: nano 9d570f0
+torch branch: had_test_rtx6000 72c1ba9
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+1 {'bf16': 1.0159}
+2 {'bf16': 1.114}
+4 {'bf16': 1.124}
+8 {'bf16': 1.1923}
+16 {'bf16': 1.27}
+32 {'bf16': 1.446}
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+1 {'bf16': 2.5095, 'noh': 7.5406, 'had': 8.1475, 'had_minus_noh': 0.6073}
+2 {'bf16': 2.7209, 'noh': 7.9018, 'had': 8.5549, 'had_minus_noh': 0.6516}
+4 {'bf16': 2.7777, 'noh': 8.0913, 'had': 8.794, 'had_minus_noh': 0.7034}
+8 {'bf16': 2.9869, 'noh': 8.5983, 'had': 9.3063, 'had_minus_noh': 0.7082}
+16 {'bf16': 3.3775, 'noh': 9.4747, 'had': 10.2217, 'had_minus_noh': 0.7472}
+32 {'bf16': 4.1946, 'noh': 10.5267, 'had': 11.4335, 'had_minus_noh': 0.9068}
+USDT:2026-11-18 06:37:00 2639794:2639794 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-18 06:37:01 2639794:2639794 SyncActivityProfilerHandler.cpp:59] profiler_stop
+USDT:2026-11-18 06:37:09 2639794:2639794 SyncActivityProfilerHandler.cpp:52] profiler_start
+USDT:2026-11-18 06:37:10 2639794:2639794 SyncActivityProfilerHandler.cpp:59] profiler_stop
+{'noh': {'gpu_ms_per_step': 6.31586450000023, 'hadamard_kernel_ms_per_step': 0.0, 'kernels_per_step': 3538.0, 'hadamard_kernels_per_step': 0.0}, 'had': {'gpu_ms_per_step': 6.80817354999882, 'hadamard_kernel_ms_per_step': 0.42915105000012926, 'kernels_per_step': 3828.0, 'hadamard_kernels_per_step': 242.0}}
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+1 {'bf16': 1.0171}
+2 {'bf16': 1.114}
+4 {'bf16': 1.1253}
+8 {'bf16': 1.1935}
+16 {'bf16': 1.2717}
+32 {'bf16': 1.4464}
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+1 {'bf16': 1.0159}
+2 {'bf16': 1.114}
+4 {'bf16': 1.1239}
+8 {'bf16': 1.1926}
+16 {'bf16': 1.2698}
+32 {'bf16': 1.4461}

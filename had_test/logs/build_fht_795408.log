@@ -1,0 +1,27 @@
+  Copying fast_hadamard_transform.egg-info to build/bdist.linux-x86_64/wheel/./fast_hadamard_transform-1.1.0-py3.10.egg-info
+  running install_scripts
+  creating build/bdist.linux-x86_64/wheel/fast_hadamard_transform-1.1.0.dist-info/WHEEL
+  creating '/home/m314510193/.cache/pip/wheels/f4/a2/90/4da9c3ea65b4b6bc069b61e2716c5caeed1caa68d480e6a805/tmp0i159bc1/.tmp-7hateest/fast_hadamard_transform-1.1.0-cp310-cp310-linux_x86_64.whl' and adding 'build/bdist.linux-x86_64/wheel' to it
+  adding 'fast_hadamard_transform_cuda.cpython-310-x86_64-linux-gnu.so'
+  adding 'fast_hadamard_transform/__init__.py'
+  adding 'fast_hadamard_transform/fast_hadamard_transform_interface.py'
+  adding 'fast_hadamard_transform-1.1.0.dist-info/licenses/AUTHORS'
+  adding 'fast_hadamard_transform-1.1.0.dist-info/licenses/LICENSE'
+  adding 'fast_hadamard_transform-1.1.0.dist-info/METADATA'
+  adding 'fast_hadamard_transform-1.1.0.dist-info/WHEEL'
+  adding 'fast_hadamard_transform-1.1.0.dist-info/top_level.txt'
+  adding 'fast_hadamard_transform-1.1.0.dist-info/RECORD'
+  removing build/bdist.linux-x86_64/wheel
+  Building wheel for fast_hadamard_transform (pyproject.toml): finished with status 'done'
+  Created wheel for fast_hadamard_transform: filename=fast_hadamard_transform-1.1.0-cp310-cp310-linux_x86_64.whl size=47886921 sha256=2df3a9e499f7ece09c9e7b0f907ae26f65b02673f45735150a08fe8a5d11cd00
+  Stored in directory: /home/m314510193/.cache/pip/wheels/f4/a2/90/4da9c3ea65b4b6bc069b61e2716c5caeed1caa68d480e6a805
+Successfully built fast_hadamard_transform
+Installing collected packages: fast_hadamard_transform
+Successfully installed fast_hadamard_transform-1.1.0
+NVIDIA H200
+hadamard_transform 64 orthogonal err 0.0 entries +-1/sqrt(d): True
+hadamard_transform 128 orthogonal err 5.960464477539063e-08 entries +-1/sqrt(d): True
+hadamard_transform_12N 768 orthogonal err 2.384185791015625e-07 entries +-1/sqrt(d): True
+hadamard_transform_12N 1536 orthogonal err 1.9073486328125e-06 entries +-1/sqrt(d): True
+hadamard_transform_20N 1280 orthogonal err 6.318092346191406e-06 entries +-1/sqrt(d): True
+hadamard_transform_12N 24 orthogonal err 0.3333333432674408 entries +-1/sqrt(d): True

@@ -1,0 +1,12 @@
+{
+  "impl": "nano",
+  "mamba_ssm": "/home/m314510193/GithubMamba3Train/RTX6000_mamba3/mamba_ssm",
+  "gpu": "NVIDIA H200",
+  "lambada": {
+    "bf16": {
+      "acc": 0.3460120318261207,
+      "ppl": 31.719212202642915
+    },
+    "seconds": 70.69808077812195
+  }
+}

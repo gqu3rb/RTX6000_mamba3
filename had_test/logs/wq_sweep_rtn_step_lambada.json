@@ -1,0 +1,379 @@
+{
+  "method": "rtn",
+  "rule": "step",
+  "criterion": "lambada",
+  "n_docs": 5153,
+  "threshold": 1.1,
+  "gpu": "NVIDIA H200",
+  "job": "855750",
+  "evals": [
+    {
+      "row": "(none)",
+      "option": "BF16",
+      "ppl": 31.746170559089638,
+      "acc": 0.346206093537745,
+      "fineweb_ppl": 16.77804108970083,
+      "seconds": 9.388203382492065
+    },
+    {
+      "row": "Pre-norm Mamba",
+      "option": "INT4 group asym",
+      "ppl": 31.654021414458292,
+      "acc": 0.3502813894818552,
+      "fineweb_ppl": 16.79197435702113,
+      "seconds": 2.939561605453491
+    },
+    {
+      "row": "A input project",
+      "option": "INT4 group",
+      "ppl": 31.378086187669545,
+      "acc": 0.3518338831748496,
+      "fineweb_ppl": 16.803114270916474,
+      "seconds": 2.938098192214966
+    },
+    {
+      "row": "X input project",
+      "option": "INT4 group",
+      "ppl": 35.117939711159025,
+      "acc": 0.33242771201241994,
+      "fineweb_ppl": 17.034386904702387,
+      "seconds": 2.931040048599243
+    },
+    {
+      "row": "B/C input project",
+      "option": "INT4 group",
+      "ppl": 32.28796534176972,
+      "acc": 0.34523578497962354,
+      "fineweb_ppl": 16.86616042118737,
+      "seconds": 2.927720308303833
+    },
+    {
+      "row": "Dt input project",
+      "option": "INT8 group",
+      "ppl": 32.25067360179104,
+      "acc": 0.3450417232679992,
+      "fineweb_ppl": 16.86274911768021,
+      "seconds": 2.9333503246307373
+    },
+    {
+      "row": "Dt input project",
+      "option": "INT4 group",
+      "ppl": 31.66754664340393,
+      "acc": 0.3522220065980982,
+      "fineweb_ppl": 16.887619067570505,
+      "seconds": 2.939985513687134
+    },
+    {
+      "row": "lambda/theta input project",
+      "option": "INT8 group",
+      "ppl": 31.723815461824888,
+      "acc": 0.3524160683097225,
+      "fineweb_ppl": 16.888732422663768,
+      "seconds": 2.935758113861084
+    },
+    {
+      "row": "lambda/theta input project",
+      "option": "INT4 group",
+      "ppl": 31.368163141445834,
+      "acc": 0.35358043857946825,
+      "fineweb_ppl": 16.900319497466107,
+      "seconds": 2.934666633605957
+    },
+    {
+      "row": "z input project",
+      "option": "INT4 group",
+      "ppl": 32.705339851133935,
+      "acc": 0.34872889578886085,
+      "fineweb_ppl": 17.070936827831925,
+      "seconds": 2.941035509109497
+    },
+    {
+      "row": "X/Z MIMO project",
+      "option": "INT8 head",
+      "ppl": 32.90906745109186,
+      "acc": 0.3465942169609936,
+      "fineweb_ppl": 17.07236158415942,
+      "seconds": 2.933837413787842
+    },
+    {
+      "row": "X/Z MIMO project",
+      "option": "INT4 head",
+      "ppl": 39.908046718755394,
+      "acc": 0.32020182418008925,
+      "fineweb_ppl": 17.931489104600463,
+      "seconds": 2.935241222381592
+    },
+    {
+      "row": "B/C normalization",
+      "option": "INT8 tensor",
+      "ppl": 32.877091939149466,
+      "acc": 0.3467882786726179,
+      "fineweb_ppl": 17.077302576675866,
+      "seconds": 2.9295735359191895
+    },
+    {
+      "row": "B/C normalization",
+      "option": "INT4 tensor",
+      "ppl": 27.935322943169083,
+      "acc": 0.37531535028138946,
+      "fineweb_ppl": 17.175743671174505,
+      "seconds": 2.9342145919799805
+    },
+    {
+      "row": "B/C bias",
+      "option": "INT8 tensor",
+      "ppl": 28.116013955473647,
+      "acc": 0.3733747331651465,
+      "fineweb_ppl": 17.176978966188777,
+      "seconds": 2.935149669647217
+    },
+    {
+      "row": "B/C bias",
+      "option": "INT4 tensor",
+      "ppl": 19.45063950630136,
+      "acc": 0.4962157966233262,
+      "fineweb_ppl": 61.462594900331624,
+      "seconds": 2.935147285461426
+    },
+    {
+      "row": "Dt bias",
+      "option": "INT8 tensor",
+      "ppl": 19.569258069478643,
+      "acc": 0.4956336114884533,
+      "fineweb_ppl": 61.889017770205946,
+      "seconds": 2.9354302883148193
+    },
+    {
+      "row": "Dt bias",
+      "option": "INT4 tensor",
+      "ppl": 17.89394554177371,
+      "acc": 0.501261401125558,
+      "fineweb_ppl": 54.82437943897294,
+      "seconds": 2.9314968585968018
+    },
+    {
+      "row": "D",
+      "option": "INT8 tensor asym",
+      "ppl": 17.874905639396992,
+      "acc": 0.5014554628371822,
+      "fineweb_ppl": 54.80741069296747,
+      "seconds": 2.9321515560150146
+    },
+    {
+      "row": "D",
+      "option": "INT4 tensor asym",
+      "ppl": 18.5891558943652,
+      "acc": 0.49582767320007765,
+      "fineweb_ppl": 54.764904029217135,
+      "seconds": 2.930825710296631
+    },
+    {
+      "row": "Output MIMO project",
+      "option": "INT8 head",
+      "ppl": 18.468052798725743,
+      "acc": 0.49796235202794487,
+      "fineweb_ppl": 54.69238355030386,
+      "seconds": 2.9371163845062256
+    },
+    {
+      "row": "Output MIMO project",
+      "option": "INT4 head",
+      "ppl": 18.54701876958982,
+      "acc": 0.49388705608383465,
+      "fineweb_ppl": 45.646430710047646,
+      "seconds": 2.9396355152130127
+    },
+    {
+      "row": "Output project",
+      "option": "INT4 group",
+      "ppl": 19.682142611044874,
+      "acc": 0.4867067727537357,
+      "fineweb_ppl": 44.50591203243751,
+      "seconds": 2.9413106441497803
+    },
+    {
+      "row": "Gate project",
+      "option": "INT8 group",
+      "ppl": 19.634085470403537,
+      "acc": 0.48767708131185716,
+      "fineweb_ppl": 44.48181708366903,
+      "seconds": 2.9382872581481934
+    },
+    {
+      "row": "Gate project",
+      "option": "INT4 group",
+      "ppl": 20.643615669855578,
+      "acc": 0.47680962546089656,
+      "fineweb_ppl": 44.79379821241145,
+      "seconds": 2.932267665863037
+    },
+    {
+      "row": "Up project",
+      "option": "INT8 group",
+      "ppl": 20.630720349000075,
+      "acc": 0.47797399573064236,
+      "fineweb_ppl": 44.85026870082981,
+      "seconds": 2.932965040206909
+    },
+    {
+      "row": "Up project",
+      "option": "INT4 group",
+      "ppl": 21.26006356306551,
+      "acc": 0.47700368717252084,
+      "fineweb_ppl": 49.47240078315412,
+      "seconds": 2.9336066246032715
+    },
+    {
+      "row": "Down project",
+      "option": "INT8 group",
+      "ppl": 21.263495254160613,
+      "acc": 0.47700368717252084,
+      "fineweb_ppl": 49.53042293694305,
+      "seconds": 2.9408061504364014
+    },
+    {
+      "row": "Down project",
+      "option": "INT4 group",
+      "ppl": 23.091791405439334,
+      "acc": 0.4694352804191733,
+      "fineweb_ppl": 48.363747594571514,
+      "seconds": 2.939718008041382
+    },
+    {
+      "row": "Pre-norm SwiGLU",
+      "option": "INT8 tensor asym",
+      "ppl": 23.117796535276995,
+      "acc": 0.4694352804191733,
+      "fineweb_ppl": 48.44313586195922,
+      "seconds": 2.935180425643921
+    },
+    {
+      "row": "Pre-norm SwiGLU",
+      "option": "INT4 tensor asym",
+      "ppl": 22.293594567610985,
+      "acc": 0.47059965068891907,
+      "fineweb_ppl": 50.35963643498328,
+      "seconds": 2.9373104572296143
+    }
+  ],
+  "held_out": {
+    "file": "/home/m314510193/GithubMamba3Train/hf_cache/hub/datasets--HuggingFaceFW--fineweb-edu/snapshots/87f09149ef4734204d70ed1d046ddc9ca3f2b8f9/sample/10BT/013_00000.parquet",
+    "n_seq": 64,
+    "seqlen": 2048
+  },
+  "ppl_bf16": 31.746170559089638,
+  "fineweb_ppl_bf16": 16.77804108970083,
+  "kept": [
+    {
+      "row": "Pre-norm Mamba",
+      "kept": "INT4 group asym",
+      "ppl_after": 31.654021414458292,
+      "fineweb_ppl_after": 16.79197435702113
+    },
+    {
+      "row": "A input project",
+      "kept": "INT4 group",
+      "ppl_after": 31.378086187669545,
+      "fineweb_ppl_after": 16.803114270916474
+    },
+    {
+      "row": "X input project",
+      "kept": "BF16",
+      "ppl_after": 31.378086187669545,
+      "fineweb_ppl_after": 16.803114270916474
+    },
+    {
+      "row": "B/C input project",
+      "kept": "INT4 group",
+      "ppl_after": 32.28796534176972,
+      "fineweb_ppl_after": 16.86616042118737
+    },
+    {
+      "row": "Dt input project",
+      "kept": "INT4 group",
+      "ppl_after": 31.66754664340393,
+      "fineweb_ppl_after": 16.887619067570505
+    },
+    {
+      "row": "lambda/theta input project",
+      "kept": "INT4 group",
+      "ppl_after": 31.368163141445834,
+      "fineweb_ppl_after": 16.900319497466107
+    },
+    {
+      "row": "z input project",
+      "kept": "INT4 group",
+      "ppl_after": 32.705339851133935,
+      "fineweb_ppl_after": 17.070936827831925
+    },
+    {
+      "row": "X/Z MIMO project",
+      "kept": "INT8 head",
+      "ppl_after": 32.90906745109186,
+      "fineweb_ppl_after": 17.07236158415942
+    },
+    {
+      "row": "B/C normalization",
+      "kept": "INT4 tensor",
+      "ppl_after": 27.935322943169083,
+      "fineweb_ppl_after": 17.175743671174505
+    },
+    {
+      "row": "B/C bias",
+      "kept": "INT4 tensor",
+      "ppl_after": 19.45063950630136,
+      "fineweb_ppl_after": 61.462594900331624
+    },
+    {
+      "row": "Dt bias",
+      "kept": "INT4 tensor",
+      "ppl_after": 17.89394554177371,
+      "fineweb_ppl_after": 54.82437943897294
+    },
+    {
+      "row": "D",
+      "kept": "INT4 tensor asym",
+      "ppl_after": 18.5891558943652,
+      "fineweb_ppl_after": 54.764904029217135
+    },
+    {
+      "row": "Output MIMO project",
+      "kept": "INT4 head",
+      "ppl_after": 18.54701876958982,
+      "fineweb_ppl_after": 45.646430710047646
+    },
+    {
+      "row": "Output project",
+      "kept": "INT4 group",
+      "ppl_after": 19.682142611044874,
+      "fineweb_ppl_after": 44.50591203243751
+    },
+    {
+      "row": "Gate project",
+      "kept": "INT4 group",
+      "ppl_after": 20.643615669855578,
+      "fineweb_ppl_after": 44.79379821241145
+    },
+    {
+      "row": "Up project",
+      "kept": "INT4 group",
+      "ppl_after": 21.26006356306551,
+      "fineweb_ppl_after": 49.47240078315412
+    },
+    {
+      "row": "Down project",
+      "kept": "INT4 group",
+      "ppl_after": 23.091791405439334,
+      "fineweb_ppl_after": 48.363747594571514
+    },
+    {
+      "row": "Pre-norm SwiGLU",
+      "kept": "INT4 tensor asym",
+      "ppl_after": 22.293594567610985,
+      "fineweb_ppl_after": 50.35963643498328
+    }
+  ],
+  "ppl_final": 22.293594567610985,
+  "fineweb_ppl_final": 50.35963643498328,
+  "ppl_final_recheck": 22.293594567610985
+}

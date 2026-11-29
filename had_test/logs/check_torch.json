@@ -1,0 +1,103 @@
+{
+  "impl": "torch",
+  "mamba_ssm": "/home/m314510193/GithubMamba3Train/RTX6000_had_test/mamba_ssm",
+  "gpu": "NVIDIA H200",
+  "had_selfcheck": {
+    "24": {
+      "symmetric": true,
+      "dense": true,
+      "orth_err": 1.1920928955078125e-07,
+      "fwd_err": 0.0,
+      "inv_err": 0.0,
+      "roundtrip_err": 4.76837158203125e-07
+    },
+    "64": {
+      "symmetric": true,
+      "dense": false,
+      "orth_err": 0.0,
+      "fwd_err": 4.76837158203125e-07,
+      "inv_err": 8.344650268554688e-07,
+      "roundtrip_err": 2.980232238769531e-07
+    },
+    "128": {
+      "symmetric": true,
+      "dense": false,
+      "orth_err": 5.960464477539063e-08,
+      "fwd_err": 4.76837158203125e-07,
+      "inv_err": 4.76837158203125e-07,
+      "roundtrip_err": 4.76837158203125e-07
+    },
+    "768": {
+      "symmetric": true,
+      "dense": false,
+      "orth_err": 2.384185791015625e-07,
+      "fwd_err": 1.1920928955078125e-06,
+      "inv_err": 9.5367431640625e-07,
+      "roundtrip_err": 5.960464477539062e-07,
+      "kron_err": 0.0
+    },
+    "1280": {
+      "symmetric": false,
+      "dense": false,
+      "orth_err": 6.318092346191406e-06,
+      "fwd_err": 2.1457672119140625e-06,
+      "inv_err": 9.5367431640625e-07,
+      "roundtrip_err": 7.152557373046875e-07,
+      "kron_err": 0.0
+    },
+    "1536": {
+      "symmetric": true,
+      "dense": false,
+      "orth_err": 1.9073486328125e-06,
+      "fwd_err": 2.86102294921875e-06,
+      "inv_err": 9.5367431640625e-07,
+      "roundtrip_err": 9.5367431640625e-07,
+      "kron_err": 1.862645149230957e-09
+    }
+  },
+  "rotation_equivalence_fp32": {
+    "max_abs": 0.00015664100646972656,
+    "mean_abs": 9.103314368985593e-06,
+    "ref_std": 4.682131767272949,
+    "top1_agree": 1.0
+  },
+  "prefill_vs_decode_fp32_had": {
+    "max_abs": 6.771087646484375e-05,
+    "mean_abs": 6.038480933057144e-06,
+    "ref_std": 4.620995998382568,
+    "top1_agree": 1.0
+  },
+  "lambada": {
+    "bf16": {
+      "acc": 0.34445953813312635,
+      "ppl": 31.82179284807695,
+      "seconds": 34.68637418746948
+    },
+    "noh": {
+      "acc": 0.3293227246264312,
+      "ppl": 36.28606106570633,
+      "seconds": 43.68620252609253
+    },
+    "had": {
+      "acc": 0.33184552687754704,
+      "ppl": 35.02638621771328,
+      "seconds": 49.044490337371826
+    }
+  },
+  "torch_vs_nano_logits": {
+    "max_abs": 0.5625,
+    "mean_abs": 0.056891825050115585,
+    "ref_std": 4.686183452606201,
+    "top1_agree": 0.96875
+  },
+  "prefill_vs_decode": {
+    "max_abs": 0.25,
+    "mean_abs": 0.005104826297610998,
+    "ref_std": 4.610165596008301,
+    "top1_agree": 1.0
+  },
+  "torch_vs_nano_lambada_ll": {
+    "max_abs": 0.29512929916381836,
+    "mean_abs": 0.046047408133745193
+  }
+}

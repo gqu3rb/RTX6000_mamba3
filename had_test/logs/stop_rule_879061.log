@@ -1,0 +1,7 @@
+NVIDIA H200, 580.65.06
+saved /home/m314510193/GithubMamba3Train/mamba3_training/hf_export/mamba3_187m_B/tokens-2B: n_layer=12, d_model=768, d_intermediate=1264, 187.29M parameters, 183 tensors
+N = 2B
+rule 1: NOT fulfilled; failing taps: ['mlp_silu', 'norm_f_out', 'resid_final', 'x_post_mimo']
+rule 2: NOT fulfilled; failing taps: ['B_raw', 'B_rope', 'C_normed', 'C_raw', 'C_rope', 'mlp_gate', 'mlp_silu', 'mlp_up', 'resid_final', 'x', 'x_post_mimo', 'z', 'z_post_silu']
+rule 3: not evaluated
+continue training

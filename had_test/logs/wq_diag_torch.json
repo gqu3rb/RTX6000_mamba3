@@ -1,0 +1,34 @@
+{
+  "impl": "torch",
+  "mamba_ssm": "/home/m314510193/GithubMamba3Train/RTX6000_had_test/mamba_ssm",
+  "bf16": {
+    "lambada_ppl": 31.796018493334525,
+    "lambada_acc": 0.3464001552493693,
+    "fineweb_ppl": 16.77564597336333
+  },
+  "BC_bias_int4": {
+    "lambada_ppl": 20.80506108754083,
+    "lambada_acc": 0.48340772365612267,
+    "fineweb_ppl": 54.14971661240958
+  },
+  "BC_bias_int8": {
+    "lambada_ppl": 32.03857824055933,
+    "lambada_acc": 0.34329516786338055,
+    "fineweb_ppl": 16.789798023378616
+  },
+  "BC_bias_zero": {
+    "lambada_ppl": 514994.6586250412,
+    "lambada_acc": 0.0,
+    "fineweb_ppl": 1050.7222988144827
+  },
+  "BC_norm_int4": {
+    "lambada_ppl": 26.696524733613657,
+    "lambada_acc": 0.379584707937124,
+    "fineweb_ppl": 16.883884752997155
+  },
+  "mimo_xz_int4": {
+    "lambada_ppl": 37.992159515676065,
+    "lambada_acc": 0.3236949349893266,
+    "fineweb_ppl": 17.579623669967354
+  }
+}

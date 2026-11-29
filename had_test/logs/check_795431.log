@@ -1,0 +1,57 @@
+NVIDIA H200, 580.65.06
+nano branch: nano 9d570f0
+torch branch: had_test_rtx6000 72c1ba9
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+Using the latest cached version of the dataset since EleutherAI/lambada_openai couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /home/m314510193/GithubMamba3Train/hf_cache/datasets/EleutherAI___lambada_openai/default/0.0.0/900124bf3b8235c6daf21033af9948b3f07346c4 (last modified on Mon Aug 17 19:23:20 2026).
+2026-11-18 06:02:51  [TileLang:tilelang.jit.kernel:INFO]: TileLang begins to compile kernel `mamba_mimo_fwd_kernel` with `out_idx=[]`
+2026-11-18 06:03:05  [TileLang:tilelang.jit.kernel:INFO]: TileLang completes to compile kernel `mamba_mimo_fwd_kernel`
+Traceback (most recent call last):
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/had_test/check.py", line 167, in <module>
+    main()
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/had_test/check.py", line 127, in main
+    res["prefill_vs_decode"] = prefill_vs_decode(model, probe)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/had_test/check.py", line 68, in prefill_vs_decode
+    full = model(ids).logits.float()[:, -n_decode:]
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/m314510193/GithubMamba3Train/RTX6000_mamba3/mamba_ssm/models/mixer_seq_simple.py", line 285, in forward
+    hidden_states = self.backbone(input_ids, inference_params=inference_params, **mixer_kwargs)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/m314510193/GithubMamba3Train/RTX6000_mamba3/mamba_ssm/models/mixer_seq_simple.py", line 200, in forward
+    hidden_states, residual = layer(
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/m314510193/GithubMamba3Train/RTX6000_mamba3/mamba_ssm/modules/block.py", line 67, in forward
+    hidden_states = self.mixer(hidden_states, inference_params=inference_params, **mixer_kwargs)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/m314510193/GithubMamba3Train/RTX6000_mamba3/mamba_ssm/modules/mamba3.py", line 321, in forward
+    y = mamba3_mimo_combined(
+  File "/home/m314510193/GithubMamba3Train/RTX6000_mamba3/mamba_ssm/ops/tilelang/mamba3/mamba3_mimo.py", line 341, in mamba3_mimo
+    return _Mamba3Function.apply(
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/autograd/function.py", line 625, in apply
+    return super().apply(*args, **kwargs)  # type: ignore[misc]
+  File "/home/m314510193/GithubMamba3Train/RTX6000_mamba3/mamba_ssm/ops/tilelang/mamba3/mamba3_mimo.py", line 102, in forward
+    Out, Final_SSM_State, Final_K = mamba_mimo_forward(
+  File "/home/m314510193/GithubMamba3Train/RTX6000_mamba3/mamba_ssm/ops/tilelang/mamba3/mamba3_mimo_fwd.py", line 547, in mamba_mimo_forward
+    kernel( q,
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/tilelang/jit/kernel.py", line 207, in __call__
+    return self.torch_function(*args, **kwds)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/tilelang/jit/adapter/tvm_ffi.py", line 244, in func
+    executable(*tensor_list)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/tilelang/3rdparty/tvm/python/tvm/runtime/executable.py", line 42, in __call__
+    return self.jit().main(*args, **kwargs)
+  File "python/tvm_ffi/cython/function.pxi", line 929, in tvm_ffi.core.Function.__call__
+RuntimeError: kernel mamba_mimo_fwd_kernel input Q_BIAS dtype expected float32, but got bfloat16

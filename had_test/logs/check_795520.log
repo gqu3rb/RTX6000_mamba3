@@ -1,0 +1,112 @@
+NVIDIA H200, 580.65.06
+nano branch: nano 9d570f0
+torch branch: had_test_rtx6000 72c1ba9
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+Using the latest cached version of the dataset since EleutherAI/lambada_openai couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /home/m314510193/GithubMamba3Train/hf_cache/datasets/EleutherAI___lambada_openai/default/0.0.0/900124bf3b8235c6daf21033af9948b3f07346c4 (last modified on Mon Aug 17 19:23:20 2026).
+/home/m314510193/GithubMamba3Train/RTX6000_had_test/had_test/check.py:89: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  return {"max_abs": float(d.max()), "mean_abs": float(d.mean()),
+{
+  "impl": "torch",
+  "mamba_ssm": "/home/m314510193/GithubMamba3Train/RTX6000_had_test/mamba_ssm",
+  "gpu": "NVIDIA H200",
+  "had_selfcheck": {
+    "24": {
+      "symmetric": true,
+      "dense": true,
+      "orth_err": 1.1920928955078125e-07,
+      "fwd_err": 0.0,
+      "inv_err": 0.0,
+      "roundtrip_err": 4.76837158203125e-07
+    },
+    "64": {
+      "symmetric": true,
+      "dense": false,
+      "orth_err": 0.0,
+      "fwd_err": 4.76837158203125e-07,
+      "inv_err": 8.344650268554688e-07,
+      "roundtrip_err": 2.980232238769531e-07
+    },
+    "128": {
+      "symmetric": true,
+      "dense": false,
+      "orth_err": 5.960464477539063e-08,
+      "fwd_err": 4.76837158203125e-07,
+      "inv_err": 4.76837158203125e-07,
+      "roundtrip_err": 4.76837158203125e-07
+    },
+    "768": {
+      "symmetric": true,
+      "dense": false,
+      "orth_err": 2.384185791015625e-07,
+      "fwd_err": 1.1920928955078125e-06,
+      "inv_err": 9.5367431640625e-07,
+      "roundtrip_err": 5.960464477539062e-07,
+      "kron_err": 0.0
+    },
+    "1280": {
+      "symmetric": false,
+      "dense": false,
+      "orth_err": 6.318092346191406e-06,
+      "fwd_err": 2.1457672119140625e-06,
+      "inv_err": 9.5367431640625e-07,
+      "roundtrip_err": 7.152557373046875e-07,
+      "kron_err": 0.0
+    },
+    "1536": {
+      "symmetric": true,
+      "dense": false,
+      "orth_err": 1.9073486328125e-06,
+      "fwd_err": 2.86102294921875e-06,
+      "inv_err": 9.5367431640625e-07,
+      "roundtrip_err": 9.5367431640625e-07,
+      "kron_err": 1.862645149230957e-09
+    }
+  },
+  "rotation_equivalence_fp32": {
+    "max_abs": 0.00015664100646972656,
+    "mean_abs": 9.103314368985593e-06,
+    "ref_std": 4.682131767272949,
+    "top1_agree": 1.0
+  },
+  "prefill_vs_decode_fp32_had": {
+    "max_abs": 6.771087646484375e-05,
+    "mean_abs": 6.038480933057144e-06,
+    "ref_std": 4.620995998382568,
+    "top1_agree": 1.0
+  },
+  "lambada": {
+    "bf16": {
+      "acc": 0.345,
+      "ppl": 27.985781354128413,
+      "seconds": 1.8966336250305176
+    },
+    "noh": {
+      "acc": 0.37,
+      "ppl": 30.83453716909998,
+      "seconds": 2.204007863998413
+    },
+    "had": {
+      "acc": 0.335,
+      "ppl": 29.9069020827515,
+      "seconds": 2.427227735519409
+    }
+  },
+  "torch_vs_nano_logits": {
+    "max_abs": 0.625,
+    "mean_abs": 0.05518548563122749,
+    "ref_std": 4.684422016143799,
+    "top1_agree": 0.978515625
+  },
+  "prefill_vs_decode": {
+    "max_abs": 0.25,
+    "mean_abs": 0.005104826297610998,
+    "ref_std": 4.610165596008301,
+    "top1_agree": 1.0
+  },
+  "torch_vs_nano_lambada_ll": {
+    "max_abs": 0.1692204475402832,
+    "mean_abs": 0.0475950613617897
+  }
+}

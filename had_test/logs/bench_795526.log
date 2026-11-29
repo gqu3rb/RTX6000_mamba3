@@ -1,0 +1,52 @@
+NVIDIA H200, 580.65.06, 1980 MHz
+node: 25a-hgpn004
+nano branch: nano 9d570f0
+torch branch: had_test_rtx6000 72c1ba9
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+1 {'bf16': 1.0095}
+2 {'bf16': 1.1021}
+4 {'bf16': 1.1141}
+8 {'bf16': 1.1772}
+16 {'bf16': 1.2736}
+32 {'bf16': 1.4431}
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+Traceback (most recent call last):
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/had_test/bench.py", line 144, in <module>
+    main()
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/had_test/bench.py", line 117, in main
+    graphs = {v: capture(models[v], B, args.prompt, vocab, gen) for v in variants}
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/had_test/bench.py", line 117, in <dictcomp>
+    graphs = {v: capture(models[v], B, args.prompt, vocab, gen) for v in variants}
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/had_test/bench.py", line 38, in capture
+    model(tok, inference_params=ip, num_last_tokens=1)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/mamba_ssm/models/mixer_seq_simple.py", line 285, in forward
+    hidden_states = self.backbone(input_ids, inference_params=inference_params, **mixer_kwargs)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/mamba_ssm/models/mixer_seq_simple.py", line 200, in forward
+    hidden_states, residual = layer(
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/mamba_ssm/modules/block.py", line 67, in forward
+    hidden_states = self.mixer(hidden_states, inference_params=inference_params, **mixer_kwargs)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/mamba_ssm/modules/mamba3.py", line 628, in forward
+    states = self._get_states_from_cache(inference_params, u.shape[0])
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/mamba_ssm/modules/mamba3.py", line 896, in _get_states_from_cache
+    cache[self.layer_idx] = self.allocate_inference_cache(batch_size, 0)
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/mamba_ssm/modules/mamba3.py", line 886, in allocate_inference_cache
+    device = self.in_proj.weight.device if device is None else device
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1967, in __getattr__
+    raise AttributeError(
+AttributeError: 'Int8Linear' object has no attribute 'weight'. Did you mean: 'qweight'?

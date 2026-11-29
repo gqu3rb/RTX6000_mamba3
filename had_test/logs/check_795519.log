@@ -1,0 +1,44 @@
+NVIDIA H200, 580.65.06
+nano branch: nano 9d570f0
+torch branch: had_test_rtx6000 72c1ba9
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+Using the latest cached version of the dataset since EleutherAI/lambada_openai couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /home/m314510193/GithubMamba3Train/hf_cache/datasets/EleutherAI___lambada_openai/default/0.0.0/900124bf3b8235c6daf21033af9948b3f07346c4 (last modified on Mon Aug 17 19:23:20 2026).
+Traceback (most recent call last):
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/had_test/check.py", line 186, in <module>
+    main()
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/had_test/check.py", line 159, in main
+    res["rotation_equivalence_fp32"] = compare(m32["noh"](probe).logits.float(),
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/mamba_ssm/models/mixer_seq_simple.py", line 285, in forward
+    hidden_states = self.backbone(input_ids, inference_params=inference_params, **mixer_kwargs)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/mamba_ssm/models/mixer_seq_simple.py", line 200, in forward
+    hidden_states, residual = layer(
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/mamba_ssm/modules/block.py", line 67, in forward
+    hidden_states = self.mixer(hidden_states, inference_params=inference_params, **mixer_kwargs)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/mamba_ssm/modules/mamba3.py", line 631, in forward
+    return self._mimo(u, *states)
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/mamba_ssm/modules/mamba3.py", line 843, in _mimo
+    B = self.B_norm(B)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1778, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+  File "/home/m314510193/.conda/envs/mamba3/lib/python3.10/site-packages/torch/nn/modules/module.py", line 1789, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/mamba_ssm/modules/mamba3.py", line 524, in forward
+    out = norm_x * self.weight
+RuntimeError: Expected all tensors to be on the same device, but found at least two devices, cuda:0 and cpu!

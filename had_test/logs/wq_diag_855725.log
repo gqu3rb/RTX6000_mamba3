@@ -1,0 +1,18 @@
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+Using the latest cached version of the dataset since EleutherAI/lambada_openai couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /home/m314510193/GithubMamba3Train/hf_cache/datasets/EleutherAI___lambada_openai/default/0.0.0/900124bf3b8235c6daf21033af9948b3f07346c4 (last modified on Mon Aug 17 19:23:20 2026).
+nano  bf16            {"lambada_ppl": 31.746170559089638, "lambada_acc": 0.346206093537745, "fineweb_ppl": 16.77804108970083}
+nano  BC_bias_int4    {"lambada_ppl": 20.780513195450144, "lambada_acc": 0.48360178536774695, "fineweb_ppl": 54.1035949217579}
+nano  BC_bias_int8    {"lambada_ppl": 32.080945615714434, "lambada_acc": 0.34348922957500483, "fineweb_ppl": 16.78624400172703}
+nano  BC_bias_zero    {"lambada_ppl": 514728.88605220703, "lambada_acc": 0.0, "fineweb_ppl": 1051.238543859901}
+nano  BC_norm_int4    {"lambada_ppl": 26.820920943939072, "lambada_acc": 0.3790025228022511, "fineweb_ppl": 16.881613453133845}
+nano  mimo_xz_int4    {"lambada_ppl": 37.97214946581078, "lambada_acc": 0.32621773724044245, "fineweb_ppl": 17.581276978480766}
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+Using the latest cached version of the dataset since EleutherAI/lambada_openai couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /home/m314510193/GithubMamba3Train/hf_cache/datasets/EleutherAI___lambada_openai/default/0.0.0/900124bf3b8235c6daf21033af9948b3f07346c4 (last modified on Mon Aug 17 19:23:20 2026).
+torch bf16            {"lambada_ppl": 31.796018493334525, "lambada_acc": 0.3464001552493693, "fineweb_ppl": 16.77564597336333}
+torch BC_bias_int4    {"lambada_ppl": 20.80506108754083, "lambada_acc": 0.48340772365612267, "fineweb_ppl": 54.14971661240958}
+torch BC_bias_int8    {"lambada_ppl": 32.03857824055933, "lambada_acc": 0.34329516786338055, "fineweb_ppl": 16.789798023378616}
+torch BC_bias_zero    {"lambada_ppl": 514994.6586250412, "lambada_acc": 0.0, "fineweb_ppl": 1050.7222988144827}
+torch BC_norm_int4    {"lambada_ppl": 26.696524733613657, "lambada_acc": 0.379584707937124, "fineweb_ppl": 16.883884752997155}
+torch mimo_xz_int4    {"lambada_ppl": 37.992159515676065, "lambada_acc": 0.3236949349893266, "fineweb_ppl": 17.579623669967354}

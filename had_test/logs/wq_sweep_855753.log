@@ -1,0 +1,147 @@
+NVIDIA H200, 580.65.06
+nano branch: nano 9d570f0
+method=gptq rule=base criterion=lambada
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+Using the latest cached version of the dataset since EleutherAI/lambada_openai couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /home/m314510193/GithubMamba3Train/hf_cache/datasets/EleutherAI___lambada_openai/default/0.0.0/900124bf3b8235c6daf21033af9948b3f07346c4 (last modified on Mon Aug 17 19:23:20 2026).
+(none)                      BF16                  ppl   31.746  acc  34.58 %  fineweb ppl  16.778
+Pre-norm Mamba              INT4 group asym       ppl   31.686  acc  35.11 %  fineweb ppl  16.791
+A input project             INT4 group            ppl   31.608  acc  35.20 %  fineweb ppl  16.796
+X input project             INT4 group            ppl   33.169  acc  34.27 %  fineweb ppl  16.935
+B/C input project           INT4 group            ppl   33.960  acc  33.67 %  fineweb ppl  16.980
+Dt input project            INT8 group            ppl   34.030  acc  33.77 %  fineweb ppl  16.980
+Dt input project            INT4 group            ppl   33.855  acc  33.73 %  fineweb ppl  16.998
+lambda/theta input project  INT8 group            ppl   33.874  acc  33.79 %  fineweb ppl  16.999
+lambda/theta input project  INT4 group            ppl   34.080  acc  33.63 %  fineweb ppl  17.007
+z input project             INT4 group            ppl   34.291  acc  33.59 %  fineweb ppl  17.120
+X/Z MIMO project            INT8 head             ppl   34.407  acc  33.69 %  fineweb ppl  17.124
+X/Z MIMO project            INT4 head             ppl   41.893  acc  30.68 %  fineweb ppl  17.992
+B/C normalization           INT8 tensor           ppl   34.335  acc  33.59 %  fineweb ppl  17.126
+B/C normalization           INT4 tensor           ppl   29.124  acc  36.81 %  fineweb ppl  17.223
+B/C bias                    INT8 tensor           ppl   29.333  acc  36.60 %  fineweb ppl  17.227
+B/C bias                    INT4 tensor           ppl   21.342  acc  48.65 %  fineweb ppl  62.375
+Dt bias                     INT8 tensor           ppl   21.452  acc  48.44 %  fineweb ppl  62.824
+Dt bias                     INT4 tensor           ppl   19.729  acc  48.94 %  fineweb ppl  55.359
+D                           INT8 tensor asym      ppl   19.721  acc  49.04 %  fineweb ppl  55.340
+D                           INT4 tensor asym      ppl   20.396  acc  48.75 %  fineweb ppl  55.378
+Output MIMO project         INT8 head             ppl   20.319  acc  48.81 %  fineweb ppl  55.299
+Output MIMO project         INT4 head             ppl   20.289  acc  48.15 %  fineweb ppl  45.888
+Output project              INT4 group            ppl   21.531  acc  47.84 %  fineweb ppl  47.168
+Gate project                INT8 group            ppl   21.514  acc  47.72 %  fineweb ppl  47.171
+Gate project                INT4 group            ppl   21.895  acc  47.72 %  fineweb ppl  47.801
+Up project                  INT8 group            ppl   21.892  acc  47.51 %  fineweb ppl  47.800
+Up project                  INT4 group            ppl   22.566  acc  47.04 %  fineweb ppl  47.694
+Down project                INT8 group            ppl   22.511  acc  47.14 %  fineweb ppl  47.535
+Down project                INT4 group            ppl   23.878  acc  46.38 %  fineweb ppl  45.309
+Pre-norm SwiGLU             INT8 tensor asym      ppl   23.884  acc  46.28 %  fineweb ppl  45.378
+Pre-norm SwiGLU             INT4 tensor asym      ppl   23.135  acc  46.87 %  fineweb ppl  47.071
+[
+  {
+    "row": "Pre-norm Mamba",
+    "kept": "INT4 group asym",
+    "ppl_after": 31.68642564719351,
+    "fineweb_ppl_after": 16.7912383672179
+  },
+  {
+    "row": "A input project",
+    "kept": "INT4 group",
+    "ppl_after": 31.608320866302616,
+    "fineweb_ppl_after": 16.795639265353397
+  },
+  {
+    "row": "X input project",
+    "kept": "INT4 group",
+    "ppl_after": 33.169061507384534,
+    "fineweb_ppl_after": 16.935392029243683
+  },
+  {
+    "row": "B/C input project",
+    "kept": "INT4 group",
+    "ppl_after": 33.96047183686537,
+    "fineweb_ppl_after": 16.979597821549632
+  },
+  {
+    "row": "Dt input project",
+    "kept": "INT4 group",
+    "ppl_after": 33.85516287909174,
+    "fineweb_ppl_after": 16.998438795305773
+  },
+  {
+    "row": "lambda/theta input project",
+    "kept": "INT4 group",
+    "ppl_after": 34.079838663221544,
+    "fineweb_ppl_after": 17.006693681834182
+  },
+  {
+    "row": "z input project",
+    "kept": "INT4 group",
+    "ppl_after": 34.29145688804951,
+    "fineweb_ppl_after": 17.12043407898176
+  },
+  {
+    "row": "X/Z MIMO project",
+    "kept": "INT8 head",
+    "ppl_after": 34.406512554353284,
+    "fineweb_ppl_after": 17.124440778725543
+  },
+  {
+    "row": "B/C normalization",
+    "kept": "INT4 tensor",
+    "ppl_after": 29.123789108318526,
+    "fineweb_ppl_after": 17.22273866267469
+  },
+  {
+    "row": "B/C bias",
+    "kept": "INT4 tensor",
+    "ppl_after": 21.342085638517602,
+    "fineweb_ppl_after": 62.37465740880862
+  },
+  {
+    "row": "Dt bias",
+    "kept": "INT4 tensor",
+    "ppl_after": 19.72886352020987,
+    "fineweb_ppl_after": 55.35916778866767
+  },
+  {
+    "row": "D",
+    "kept": "INT4 tensor asym",
+    "ppl_after": 20.395769414541284,
+    "fineweb_ppl_after": 55.37780827700121
+  },
+  {
+    "row": "Output MIMO project",
+    "kept": "INT4 head",
+    "ppl_after": 20.289370781751654,
+    "fineweb_ppl_after": 45.887684618312385
+  },
+  {
+    "row": "Output project",
+    "kept": "INT4 group",
+    "ppl_after": 21.530598695785212,
+    "fineweb_ppl_after": 47.16802670785689
+  },
+  {
+    "row": "Gate project",
+    "kept": "INT4 group",
+    "ppl_after": 21.894965470462143,
+    "fineweb_ppl_after": 47.801196488829696
+  },
+  {
+    "row": "Up project",
+    "kept": "INT4 group",
+    "ppl_after": 22.566290631218347,
+    "fineweb_ppl_after": 47.69385658060149
+  },
+  {
+    "row": "Down project",
+    "kept": "INT4 group",
+    "ppl_after": 23.878152980186364,
+    "fineweb_ppl_after": 45.308944852124725
+  },
+  {
+    "row": "Pre-norm SwiGLU",
+    "kept": "INT4 tensor asym",
+    "ppl_after": 23.134921694280116,
+    "fineweb_ppl_after": 47.070711293046045
+  }
+]

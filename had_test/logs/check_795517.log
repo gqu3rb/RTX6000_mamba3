@@ -1,0 +1,58 @@
+NVIDIA H200, 580.65.06
+nano branch: nano 9d570f0
+torch branch: had_test_rtx6000 72c1ba9
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+Using the latest cached version of the dataset since EleutherAI/lambada_openai couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /home/m314510193/GithubMamba3Train/hf_cache/datasets/EleutherAI___lambada_openai/default/0.0.0/900124bf3b8235c6daf21033af9948b3f07346c4 (last modified on Mon Aug 17 19:23:20 2026).
+2026-11-18 06:18:55  [TileLang:tilelang.jit.kernel:INFO]: TileLang begins to compile kernel `mamba_mimo_fwd_kernel` with `out_idx=[]`
+2026-11-18 06:19:11  [TileLang:tilelang.jit.kernel:INFO]: TileLang completes to compile kernel `mamba_mimo_fwd_kernel`
+2026-11-18 06:19:13  [TileLang:tilelang.jit.kernel:INFO]: TileLang begins to compile kernel `mamba_mimo_fwd_kernel` with `out_idx=[]`
+2026-11-18 06:19:28  [TileLang:tilelang.jit.kernel:INFO]: TileLang completes to compile kernel `mamba_mimo_fwd_kernel`
+2026-11-18 06:19:31  [TileLang:tilelang.jit.kernel:INFO]: TileLang begins to compile kernel `mamba_mimo_fwd_kernel` with `out_idx=[]`
+2026-11-18 06:19:45  [TileLang:tilelang.jit.kernel:INFO]: TileLang completes to compile kernel `mamba_mimo_fwd_kernel`
+{
+  "impl": "nano",
+  "mamba_ssm": "/home/m314510193/GithubMamba3Train/RTX6000_mamba3/mamba_ssm",
+  "gpu": "NVIDIA H200",
+  "lambada": {
+    "bf16": {
+      "acc": 0.35,
+      "ppl": 27.7269258577124
+    },
+    "seconds": 52.303191900253296
+  }
+}
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+Using the latest cached version of the dataset since EleutherAI/lambada_openai couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /home/m314510193/GithubMamba3Train/hf_cache/datasets/EleutherAI___lambada_openai/default/0.0.0/900124bf3b8235c6daf21033af9948b3f07346c4 (last modified on Mon Aug 17 19:23:20 2026).
+/home/m314510193/GithubMamba3Train/RTX6000_had_test/had_test/check.py:89: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:822.)
+  return {"max_abs": float(d.max()), "mean_abs": float(d.mean()),
+{
+  "impl": "nano_decode",
+  "mamba_ssm": "/home/m314510193/GithubMamba3Train/RTX6000_mamba3/mamba_ssm",
+  "gpu": "NVIDIA H200",
+  "decode_vs_prefill": {
+    "max_abs": 0.5625,
+    "mean_abs": 0.05419113487005234,
+    "ref_std": 4.684422016143799,
+    "top1_agree": 0.9765625
+  }
+}
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+Using the latest cached version of the dataset since EleutherAI/lambada_openai couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /home/m314510193/GithubMamba3Train/hf_cache/datasets/EleutherAI___lambada_openai/default/0.0.0/900124bf3b8235c6daf21033af9948b3f07346c4 (last modified on Mon Aug 17 19:23:20 2026).
+Traceback (most recent call last):
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/had_test/check.py", line 186, in <module>
+    main()
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/had_test/check.py", line 154, in main
+    res["had_selfcheck"] = had_selfcheck()
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/had_test/check.py", line 97, in had_selfcheck
+    for d, h in make_hads("cuda").items():
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/had_test/had_quant.py", line 92, in make_hads
+    return {d: Had(d, device) for d in SIZES}
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/had_test/had_quant.py", line 92, in <dictcomp>
+    return {d: Had(d, device) for d in SIZES}
+  File "/home/m314510193/GithubMamba3Train/RTX6000_had_test/had_test/had_quant.py", line 50, in __init__
+    self.M = torch.kron(Hm, Hn)
+RuntimeError: view size is not compatible with input tensor's size and stride (at least one dimension spans across two contiguous subspaces). Use .reshape(...) instead.

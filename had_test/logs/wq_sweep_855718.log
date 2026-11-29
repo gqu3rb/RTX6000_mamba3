@@ -1,0 +1,131 @@
+NVIDIA H200, 580.65.06
+nano branch: nano 9d570f0
+method=gptq rule=base
+Could not refresh your Hugging Face access token: Cannot reach https://huggingface.co/oauth/token: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.. Will retry later.
+Using the latest cached version of the dataset since EleutherAI/lambada_openai couldn't be found on the Hugging Face Hub (offline mode is enabled).
+Found the latest cached dataset configuration 'default' at /home/m314510193/GithubMamba3Train/hf_cache/datasets/EleutherAI___lambada_openai/default/0.0.0/900124bf3b8235c6daf21033af9948b3f07346c4 (last modified on Mon Aug 17 19:23:20 2026).
+2026-11-25 15:07:30  [TileLang:tilelang.jit.kernel:INFO]: TileLang begins to compile kernel `mamba_mimo_fwd_kernel` with `out_idx=[]`
+2026-11-25 15:07:44  [TileLang:tilelang.jit.kernel:INFO]: TileLang completes to compile kernel `mamba_mimo_fwd_kernel`
+(none)                      BF16                  ppl   27.802  acc  35.00 %
+Pre-norm Mamba              INT4 group asym       ppl   27.021  acc  35.50 %
+A input project             INT4 group            ppl   27.005  acc  36.00 %
+X input project             INT4 group            ppl   28.965  acc  35.00 %
+B/C input project           INT4 group            ppl   30.112  acc  35.00 %
+Dt input project            INT8 group            ppl   30.207  acc  34.00 %
+Dt input project            INT4 group            ppl   29.732  acc  34.00 %
+lambda/theta input project  INT8 group            ppl   29.874  acc  34.00 %
+lambda/theta input project  INT4 group            ppl   30.464  acc  33.50 %
+z input project             INT4 group            ppl   30.691  acc  33.50 %
+X/Z MIMO project            INT8 head             ppl   30.181  acc  33.00 %
+X/Z MIMO project            INT4 head             ppl   41.762  acc  26.50 %
+B/C normalization           INT8 tensor           ppl   30.301  acc  32.50 %
+B/C normalization           INT4 tensor           ppl   25.803  acc  37.00 %
+B/C bias                    INT8 tensor           ppl   25.965  acc  37.00 %
+B/C bias                    INT4 tensor           ppl   18.894  acc  47.00 %
+Dt bias                     INT8 tensor           ppl   18.945  acc  47.00 %
+Dt bias                     INT4 tensor           ppl   17.540  acc  48.00 %
+D                           INT8 tensor asym      ppl   17.501  acc  48.00 %
+D                           INT4 tensor asym      ppl   18.167  acc  48.50 %
+Output MIMO project         INT8 head             ppl   18.027  acc  49.00 %
+Output MIMO project         INT4 head             ppl   17.263  acc  49.50 %
+Output project              INT4 group            ppl   18.319  acc  50.00 %
+Gate project                INT8 group            ppl   18.314  acc  50.50 %
+Gate project                INT4 group            ppl   18.865  acc  49.00 %
+Up project                  INT8 group            ppl   18.915  acc  49.50 %
+Up project                  INT4 group            ppl   18.910  acc  48.00 %
+Down project                INT8 group            ppl   18.794  acc  48.50 %
+Down project                INT4 group            ppl   20.183  acc  46.50 %
+Pre-norm SwiGLU             INT8 tensor asym      ppl   20.193  acc  46.00 %
+Pre-norm SwiGLU             INT4 tensor asym      ppl   19.658  acc  47.00 %
+[
+  {
+    "row": "Pre-norm Mamba",
+    "kept": "INT4 group asym",
+    "ppl_after": 27.02113221500768
+  },
+  {
+    "row": "A input project",
+    "kept": "INT4 group",
+    "ppl_after": 27.005166069144945
+  },
+  {
+    "row": "X input project",
+    "kept": "INT4 group",
+    "ppl_after": 28.964995819381286
+  },
+  {
+    "row": "B/C input project",
+    "kept": "INT4 group",
+    "ppl_after": 30.112064104208905
+  },
+  {
+    "row": "Dt input project",
+    "kept": "INT4 group",
+    "ppl_after": 29.731509580515542
+  },
+  {
+    "row": "lambda/theta input project",
+    "kept": "INT4 group",
+    "ppl_after": 30.463626952859634
+  },
+  {
+    "row": "z input project",
+    "kept": "BF16",
+    "ppl_after": 30.463626952859634
+  },
+  {
+    "row": "X/Z MIMO project",
+    "kept": "INT8 head",
+    "ppl_after": 30.18089918709017
+  },
+  {
+    "row": "B/C normalization",
+    "kept": "INT4 tensor",
+    "ppl_after": 25.803114605437607
+  },
+  {
+    "row": "B/C bias",
+    "kept": "INT4 tensor",
+    "ppl_after": 18.89431666873593
+  },
+  {
+    "row": "Dt bias",
+    "kept": "INT4 tensor",
+    "ppl_after": 17.539532678748863
+  },
+  {
+    "row": "D",
+    "kept": "INT4 tensor asym",
+    "ppl_after": 18.16662710416602
+  },
+  {
+    "row": "Output MIMO project",
+    "kept": "INT4 head",
+    "ppl_after": 17.262513066429186
+  },
+  {
+    "row": "Output project",
+    "kept": "INT4 group",
+    "ppl_after": 18.31857144171984
+  },
+  {
+    "row": "Gate project",
+    "kept": "INT4 group",
+    "ppl_after": 18.865468635862086
+  },
+  {
+    "row": "Up project",
+    "kept": "INT4 group",
+    "ppl_after": 18.910490711544167
+  },
+  {
+    "row": "Down project",
+    "kept": "INT4 group",
+    "ppl_after": 20.18258548281745
+  },
+  {
+    "row": "Pre-norm SwiGLU",
+    "kept": "INT4 tensor asym",
+    "ppl_after": 19.65779054050018
+  }
+]
