@@ -507,11 +507,17 @@ import torch.nn.functional as F
 from einops import rearrange, repeat
 from mamba_ssm.utils.tap import tap
 
+
+def heavy_tail_activation(x: torch.Tensor) -> torch.Tensor:
+    """Same as `nano`: f(x) = 1 + x for x >= 0, 1 / (1 - x) for x < 0 (data-dependent A)."""
+    return x.clamp_min(0) + torch.reciprocal(1 - x.clamp_max(0))
+
+
 class RMSNormPyTorch(nn.Module):
-    def __init__(self, d_model, eps=1e-5):
+    def __init__(self, d_model, eps=1e-5, device=None):
         super().__init__()
         self.eps = eps
-        self.weight = nn.Parameter(torch.ones(d_model))
+        self.weight = nn.Parameter(torch.ones(d_model, device=device))
 
     def forward(self, x, z=None):
         norm_x = x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + self.eps)
@@ -536,12 +542,17 @@ class Mamba3(nn.Module):
         is_outproj_norm=False,
         is_mimo=False,
         mimo_rank=4,
+        layer_idx=None,
         device=None,
         dtype=None,
         **kwargs,
     ):
         factory_kwargs = {"device": device, "dtype": dtype}
         super().__init__()
+        self.layer_idx = layer_idx  # key of this layer's states in inference_params
+        # Hook for the Hadamard/quantization experiment (had_test/): a callable
+        # (name, tensor) -> tensor applied at each tap of the MIMO path. None = identity.
+        self.online = None
         self.d_model = d_model
         self.d_state = d_state
         self.expand = expand
@@ -576,8 +587,8 @@ class Mamba3(nn.Module):
         self.B_bias = nn.Parameter(1 + torch.zeros((self.nheads, self.mimo_rank, self.d_state), dtype=torch.float32, device=device))
         self.C_bias = nn.Parameter(1 + torch.zeros((self.nheads, self.mimo_rank, self.d_state), dtype=torch.float32, device=device))
                                                        
-        self.B_norm = RMSNormPyTorch(self.d_state, eps=1e-5)
-        self.C_norm = RMSNormPyTorch(self.d_state, eps=1e-5)
+        self.B_norm = RMSNormPyTorch(self.d_state, eps=1e-5, device=device)
+        self.C_norm = RMSNormPyTorch(self.d_state, eps=1e-5, device=device)
 
         if self.is_mimo:
             self.mimo_x = nn.Parameter(torch.ones(self.nheads, self.mimo_rank, self.headdim, device=device) / self.mimo_rank)
@@ -587,7 +598,7 @@ class Mamba3(nn.Module):
         self.D = nn.Parameter(torch.ones(self.nheads, device=device))
 
         if self.is_outproj_norm:
-            self.norm = RMSNormPyTorch(self.d_inner, eps=1e-5)
+            self.norm = RMSNormPyTorch(self.d_inner, eps=1e-5, device=device)
 
         self.out_proj = nn.Linear(self.d_inner, self.d_model, bias=False, **factory_kwargs)
 
@@ -611,6 +622,14 @@ class Mamba3(nn.Module):
         return torch.cat([x_rotated, x_pass], dim=-1)
 
     def forward(self, u, seq_idx=None, cu_seqlens=None, inference_params=None, **kwargs):
+        if self.is_mimo:
+            # One code path for prefill (L tokens) and decode (L = 1): see _mimo().
+            if inference_params is not None:
+                states = self._get_states_from_cache(inference_params, u.shape[0])
+            else:
+                states = self.allocate_inference_cache(u.shape[0], 0, device=u.device)
+            return self._mimo(u, *states)
+
         batch, seqlen, dim = u.shape
 
         zxBCdtAtrap = self.in_proj(u)
@@ -775,3 +794,107 @@ class Mamba3(nn.Module):
         out = self.out_proj(y_out.to(u.dtype))
         tap("out", out)
         return out
+
+    # ------------------------------------------------------------------------------
+    # MIMO path (pure PyTorch). The math follows nano's kernels:
+    #   recurrence: selective_state_update_fused_ref_v2() in ops/cute/mamba3/mamba3_step_fn.py
+    #   RoPE: apply_rotary_qk_inference_reference(rotate_pairwise=False) in
+    #         ops/triton/mamba3/mamba3_mimo_rotary_step.py (pairs (i, i + N/2), i < S)
+    # Prefill runs the same per-token recurrence in a Python loop: slow, but one code path.
+    # ------------------------------------------------------------------------------
+    def _q(self, name, t):
+        """Apply the experiment hook at tap `name` (identity when self.online is None)."""
+        return t if self.online is None else self.online(name, t)
+
+    def _rope_halved(self, v, theta):
+        """v: (b, l, r, h, N); theta: (b, l, h, S). Rotate pairs (i, i + N/2) for i < S."""
+        S, half = self.num_rope_angles, self.d_state // 2
+        cos, sin = torch.cos(theta).unsqueeze(2), torch.sin(theta).unsqueeze(2)
+        lo, hi = v[..., :S], v[..., half:half + S]
+        return torch.cat([lo * cos - hi * sin, v[..., S:half],
+                          lo * sin + hi * cos, v[..., half + S:]], dim=-1)
+
+    def _mimo(self, u, angle_state, ssm_state, k_state, v_state):
+        """u: (b, l, d_model). Updates the four states in place; returns (b, l, d_model).
+
+        Per head, with alpha = exp(A dt), beta = (1 - lam) dt alpha, gamma = lam dt:
+            h_t    = alpha h_{t-1} + sum_r gamma X_t[r] B_t[r]^T + sum_r beta X_{t-1}[r] B_{t-1}[r]^T
+            Y_t[r] = h_t C_t[r] + D X_t[r]
+        where X[r] = x * mimo_x[r] (x_post_mimo); k_state/v_state carry B_{t-1}, X_{t-1}.
+        """
+        R, H, P, G = self.mimo_rank, self.nheads, self.headdim, self.num_bc_heads
+        L = u.shape[1]
+        z, x, B, C, dd_dt, dd_A, trap, ang = torch.split(
+            self.in_proj(u),
+            [self.d_inner, self.d_inner, self.d_state * G * R, self.d_state * G * R,
+             H, H, H, self.num_rope_angles],
+            dim=-1)
+        z = self._q("z", rearrange(z, "b l (h p) -> b l h p", p=P).float())
+        x = self._q("x", rearrange(x, "b l (h p) -> b l h p", p=P).float())
+        B = self._q("B_raw", rearrange(B, "b l (r g n) -> b l r g n", r=R, g=G).float())
+        C = self._q("C_raw", rearrange(C, "b l (r g n) -> b l r g n", r=R, g=G).float())
+
+        A = torch.clamp(-heavy_tail_activation(dd_A.float()), max=-self.A_floor)
+        DT = F.softplus(dd_dt.float() + self.dt_bias.float())             # (b, l, h)
+        alpha = torch.exp(self._q("ADT", A * DT))
+        lam = torch.sigmoid(trap.float())
+        beta, gamma = (1 - lam) * DT * alpha, lam * DT
+
+        B = self.B_norm(B)
+        C = self._q("C_normed", self.C_norm(C))
+        # groups -> heads, then the per-(head, rank) bias, which comes before RoPE
+        B = B.repeat_interleave(H // G, dim=3) + self.B_bias.float().permute(1, 0, 2)
+        C = C.repeat_interleave(H // G, dim=3) + self.C_bias.float().permute(1, 0, 2)
+        # cumulative RoPE angle, continuing from angle_state: theta_t += tanh(ang_t) * pi * dt_t
+        inc = torch.tanh(ang.float()).unsqueeze(2) * math.pi * DT.unsqueeze(-1)  # (b, l, h, S)
+        theta = angle_state.unsqueeze(1) + torch.cumsum(inc, dim=1)
+        B = self._q("B_rope", self._rope_halved(B, theta))                 # (b, l, r, h, N)
+        C = self._q("C_rope", self._rope_halved(C, theta))
+
+        X = self._q("x_post_mimo", x.unsqueeze(2) * self.mimo_x.float().permute(1, 0, 2))
+        Zs = self._q("z_post_silu", F.silu(z.unsqueeze(2) * self.mimo_z.float().permute(1, 0, 2)))
+        D = self.D.float()[:, None]                                        # (h, 1)
+
+        h, B_prev, X_prev, ys = ssm_state, k_state, v_state, []
+        for t in range(L):
+            h = (alpha[:, t, :, None, None] * h
+                 + torch.einsum("brhp,brhn->bhpn", X[:, t] * gamma[:, t, None, :, None], B[:, t])
+                 + torch.einsum("brhp,brhn->bhpn", X_prev * beta[:, t, None, :, None], B_prev))
+            ys.append(torch.einsum("bhpn,brhn->brhp", h, C[:, t]) + D * X[:, t])
+            B_prev, X_prev = B[:, t], X[:, t]
+        angle_state.copy_(theta[:, -1])
+        ssm_state.copy_(h)
+        k_state.copy_(B_prev)
+        v_state.copy_(X_prev)
+
+        y = self._q("ssm_mimo_ver_out", torch.stack(ys, dim=1))            # (b, l, r, h, p)
+        y = self._q("y_mimo_ver_ew_mult", y * Zs)
+        y = torch.einsum("blrhp,hrp->blhp", y, self.mimo_o.float())
+        y = self._q("y_pre_outproj", rearrange(y, "b l h p -> b l (h p)"))
+        return self.out_proj(y.to(u.dtype))
+
+    def step(self, u, angle_state, ssm_state, k_state, v_state, **kwargs):
+        """One decode token. u: (b, d_model) or (b, 1, d_model). States are updated in place."""
+        squeeze = u.dim() == 2
+        out = self._mimo(u.unsqueeze(1) if squeeze else u, angle_state, ssm_state, k_state, v_state)
+        return (out.squeeze(1) if squeeze else out), angle_state, ssm_state, k_state, v_state
+
+    def allocate_inference_cache(self, batch_size, max_seqlen, dtype=None, device=None, **kwargs):
+        """(angle, ssm, k, v) states, all fp32. Unlike nano, v holds X = x * mimo_x per rank,
+        so the next token's beta term sees the same (quantized) x_post_mimo as this token."""
+        assert self.is_mimo, "the PyTorch inference cache is only implemented for MIMO"
+        device = self.D.device if device is None else device   # in_proj may be swapped (had_test)
+        R, H, P, N = self.mimo_rank, self.nheads, self.headdim, self.d_state
+        zeros = lambda *s: torch.zeros(*s, device=device, dtype=torch.float32)
+        return (zeros(batch_size, H, self.num_rope_angles), zeros(batch_size, H, P, N),
+                zeros(batch_size, R, H, N), zeros(batch_size, R, H, P))
+
+    def _get_states_from_cache(self, inference_params, batch_size, initialize_states=False):
+        assert self.layer_idx is not None
+        cache = inference_params.key_value_memory_dict
+        if self.layer_idx not in cache:
+            cache[self.layer_idx] = self.allocate_inference_cache(batch_size, 0)
+        elif initialize_states:
+            for s in cache[self.layer_idx]:
+                s.zero_()
+        return cache[self.layer_idx]
