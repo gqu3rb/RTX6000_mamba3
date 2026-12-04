@@ -5,3 +5,5 @@ build/
 *.hip
 *_hip.*
 *.swp
+stop_rule_*.log
+stop_rule_*.csv
