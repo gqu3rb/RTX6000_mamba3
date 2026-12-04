@@ -1,0 +1,241 @@
+result: stop_rule_mamba3_187m_B_wd_r_H.csv (same folder)
+recorded_on: '2026-11-30'
+purpose: 'weight-decay ablation of Model B: the only change is decay_1d_params: true (weight decay 0.1 also on the RMSNorm
+  weights norm, norm2, B_norm, C_norm, norm_f); compare with stop_rule_mamba3_187m_B_r_H.csv (record: stop_rule_mamba3_187m_B_r_H.settings.yaml)
+  at 0.5-4B'
+csv_columns:
+  tap: the 19 taps that need an online Hadamard transform (SPEC_HAD in had_quant.py), data-flow order
+  r_<N>B: M(N) / M(N/2); M = raw kurtosis mu4/sigma^4 of the tap, averaged over the 12 layers (one site for resid_final and
+    norm_f_out); empty for 0.5B (there is no 0.25B checkpoint)
+  H_100B: had_bit_save of the official 100B checkpoint, in bits
+  H_ratio_<N>B: had_bit_save(N) / H_100B
+  made_from:
+  - stop_rule_mamba3_187m_B_wd.json
+  - stop_rule_reference.json
+  made_by: RTX6000_had_test/had_test/r_h_table.py mamba3_187m_B_wd
+model:
+  description: Mamba-3 MIMO 187M, Model B recipe with weight decay on the 1-D parameters (ablation)
+  hparams:
+    betas:
+    - 0.9
+    - 0.95
+    chunk_size: 16
+    d_intermediate: 1264
+    d_model: 768
+    d_state: 128
+    decay_1d_params: true
+    expand: 2
+    fused_add_norm: false
+    headdim: 64
+    is_mimo: true
+    mimo_rank: 4
+    min_lr: 1.0e-05
+    ngroups: 1
+    num_layers: 12
+    pad_token_id: -100
+    pad_vocab_size_multiple: 16
+    peak_lr: 0.003
+    reg_lambda: 0.0
+    reg_tap: output
+    residual_in_fp32: true
+    schedule_steps: 190735
+    tie_embeddings: true
+    vocab_size: 128256
+    warmup_steps: 715
+    weight_decay: 0.1
+  hparams_source: mamba3_training/logs/mamba3_187m_B_wd/version_0/hparams.yaml
+  hparams_difference_from_model_B:
+    decay_1d_params: 'true (Model B: absent, i.e. false)'
+training:
+  hardware: 1 x NVIDIA H200 (driver 580.65.06), SLURM partition 8gpus, 12 CPUs
+  runs:
+  - job: 883847
+    node: 25a-hgpn100
+    start: '2026-11-29T22:40:51'
+    end: '2026-11-30T08:59:02'
+    steps: 0 -> 7,700 (4.04B tokens; tokens-4B.ckpt at step 7,630)
+    command: sbatch submit.sh --config config_187m_wd.yaml
+    log: mamba3_training/mamba3_train_883847.log
+    tensorboard: mamba3_training/logs/mamba3_187m_B_wd/version_0
+  config:
+    llm:
+      vocab_size: 128256
+      pad_token_id: -100
+      num_layers: 12
+      d_model: 768
+      d_state: 128
+      expand: 2
+      headdim: 64
+      ngroups: 1
+      is_mimo: true
+      mimo_rank: 4
+      chunk_size: 16
+      d_intermediate: 1264
+    optim:
+      peak_lr: 0.003
+      min_lr: 1.0e-05
+      warmup_steps: 715
+      schedule_tokens: 100000000000
+      weight_decay: 0.1
+      decay_1d_params: true
+      betas:
+      - 0.9
+      - 0.95
+    reg:
+      reg_lambda: 0.0
+      reg_tap: output
+    data:
+      tokenizer: meta-llama/Llama-3.1-8B
+      data_dir: /work/m314510193/mamba3_fineweb
+      download_dir: /work/m314510193/hf_fineweb_edu
+      seq_len: 2048
+      splits:
+        train:
+          shards:
+          - sample/10BT/000_00000.parquet
+          - sample/10BT/001_00000.parquet
+          - sample/10BT/002_00000.parquet
+          - sample/10BT/003_00000.parquet
+          - sample/10BT/004_00000.parquet
+          - sample/10BT/005_00000.parquet
+          - sample/10BT/006_00000.parquet
+          - sample/10BT/007_00000.parquet
+          - sample/10BT/008_00000.parquet
+          - sample/10BT/009_00000.parquet
+          - sample/10BT/010_00000.parquet
+          - sample/10BT/011_00000.parquet
+          - sample/10BT/012_00000.parquet
+          append_after_tokens: 8100000000
+          append_shards:
+          - /home/m314510193/fineweb_edu_100BT_dedup/sample_100BT_000_00000.parquet
+          - /home/m314510193/fineweb_edu_100BT_dedup/sample_100BT_000_00001.parquet
+          - /home/m314510193/fineweb_edu_100BT_dedup/sample_100BT_000_00002.parquet
+          - /home/m314510193/fineweb_edu_100BT_dedup/sample_100BT_000_00003.parquet
+          - /home/m314510193/fineweb_edu_100BT_dedup/sample_100BT_000_00004.parquet
+          - /home/m314510193/fineweb_edu_100BT_dedup/sample_100BT_000_00005.parquet
+          - /home/m314510193/fineweb_edu_100BT_dedup/sample_100BT_000_00006.parquet
+          - /home/m314510193/fineweb_edu_100BT_dedup/sample_100BT_000_00007.parquet
+          - /home/m314510193/fineweb_edu_100BT_dedup/sample_100BT_000_00008.parquet
+          - /home/m314510193/fineweb_edu_100BT_dedup/sample_100BT_000_00009.parquet
+          - /home/m314510193/fineweb_edu_100BT_dedup/sample_100BT_001_00000.parquet
+          - /home/m314510193/fineweb_edu_100BT_dedup/sample_100BT_001_00001.parquet
+          - /home/m314510193/fineweb_edu_100BT_dedup/sample_100BT_001_00002.parquet
+          tokens: 16200000000
+        valid:
+          shard: sample/10BT/013_00000.parquet
+          tokens: 4194304
+    train:
+      precision: bf16-mixed
+      micro_batch_size: 16
+      accumulate_grad_batches: 16
+      max_steps: 7700
+      gradient_clip_val: 1.0
+      val_every_n_steps: 1000
+      record_every_n_steps: null
+      probe_len: 256
+      seed: 0
+      shuffle_block: 65536
+      save_at_tokens:
+      - 500000000
+      - 1000000000
+      - 2000000000
+      - 4000000000
+    ckpt:
+      dirpath: ./checkpoints/mamba3_187m_B_wd
+      save_last: true
+      save_top_k: 0
+      every_n_train_steps: 500
+    logger:
+      save_dir: ./logs
+      name: mamba3_187m_B_wd
+  config_source: mamba3_training/config_187m_wd.yaml
+  config_differences_from_model_B:
+    ckpt.dirpath: ./checkpoints/mamba3_187m_B_wd
+    logger.name: mamba3_187m_B_wd
+    optim.decay_1d_params: true
+    train.max_steps: '7700 (Model B: null)'
+    train.save_at_tokens:
+    - 500000000
+    - 1000000000
+    - 2000000000
+    - 4000000000
+  derived:
+    tokens_per_step: 524288
+    cosine_period_steps: 190735
+    lr_at_step_7700_over_peak: 0.997
+    weight_decay_groups: decay 0.1 on every parameter except those marked _no_weight_decay (dt_bias, D); unlike Model B this
+      includes the 1-D RMSNorm weights (norm, norm2, B_norm, C_norm, norm_f)
+    data_order: BlockShuffleSampler, seed 0, blocks of 65,536 sequences; the same sequences in the same order as Model B's
+      steps 0-7,700
+  checkpoints:
+    tokens-0.5B.ckpt: 954
+    tokens-1B.ckpt: 1908
+    tokens-2B.ckpt: 3815
+    tokens-4B.ckpt: 7630
+data:
+  train_bin:
+    path: /work/m314510193/mamba3_fineweb/train.bin
+    tokens: 16200000000
+    dtype: uint32
+    md5_full: 71ced92a3038ffc5c974c004f6220322
+    md5_first_8.1B_tokens: cfe9e3bdb21e3f1165eb69d48b5c0801
+    file_state: unchanged since 2026-11-28 14:21 (size and modification time), so md5_full (computed 2026-11-29) applies
+    read_by_this_run: 'the first 1,971,200 sequences in sampler order: shuffle blocks 0-29 and 5,120 sequences of block 30,
+      i.e. tokens from positions 0 to 4.16B of train.bin'
+    source: sample/10BT 000-004 and the start of 005 (at most its first 69%)
+    crawl_coverage: 43 of the 95 dumps; crawl years (token share) 2013 4%, 2014 16%, 2015 7%, 2017 16%, 2018 12%, 2020 22%,
+      2021 6%, 2023 16%, 2024 3% (computed 2026-11-30; same data as Model B's first 4B)
+  valid_bin:
+    path: /work/m314510193/mamba3_fineweb/valid.bin
+    md5: 4320a8a5661172b467e3576afb7e05c5
+    content: first 4,194,304 tokens of sample/10BT/013; same file as mamba3_training/data/valid.bin
+  fineweb_edu_revision: 87f09149ef4734204d70ed1d046ddc9ca3f2b8f9
+  tokenizer: meta-llama/Llama-3.1-8B, revision d04e592bb4f6aa9cfee91e2e20afa771667e1d4b
+evaluation:
+  script: RTX6000_had_test/had_test/run_stop_rule.sh -> stop_rule.py (export with mamba3_training/export_hf.py)
+  data: valid.bin above
+  n_seq_stats: 512
+  n_seq_rule_3: 2047
+  batch: 32
+  reference:
+    model: state-spaces/mamba3-mimo-187m
+    revision: 8fd6e9eb7b795f2e15d7f6353251d0137980c43e
+    job: 867105
+  jobs:
+    0.5B: 883848
+    1B: 883849
+    2B: 883850
+    4B: 883851
+  rules:
+    rule_1: r(N)^log2(100/N) <= 1.10 for every tap, checked only where r(N) < r(N/2)
+    rule_2: H(N) >= 0.9 H(100B) for every tap with H(100B) > 0
+    rule_3: ppl_improve(N) > 0.9 x 0.05562 (fused vs fused + online, FineWeb-Edu); only if rules 1 and 2 hold
+  state_file: stop_rule_mamba3_187m_B_wd.json
+  submitted_as: sbatch --dependency=afterok:<previous job> --export=ALL,CKPT=<...>/checkpoints/mamba3_187m_B_wd/tokens-<N>B.ckpt
+    had_test/run_stop_rule.sh, chained after the training job
+code:
+  mamba3_training: 'git 0e9d456 (master) + uncommitted: llm.py (the decay_1d_params option, 2026-11-29 22:39), config_187m_wd.yaml
+    (untracked)'
+  RTX6000_mamba3: git 9d570f0 (nano), the model code of training; only mamba2.py is modified, and Model B builds only Mamba3
+    layers
+  RTX6000_had_test: git 720d31b (had_test_rtx6000), evaluation files unchanged; r_h_table.py (makes the CSV) untracked
+  snapshot:
+    file: stop_rule_mamba3_187m_B_wd_code_snapshot.tar.gz (same folder)
+    md5: daeb47b811f13575f2b6b222364da8e2
+    content: the three uncommitted files above as of 2026-11-30 (paths relative to GithubMamba3Train)
+environment:
+  conda_env: mamba3 (~/.conda/envs/mamba3), modules miniconda3/26.1.1 and cuda/13.0
+  PYTHONPATH: /home/m314510193/GithubMamba3Train/RTX6000_mamba3
+  precision: bf16-mixed
+  versions:
+    python: 3.10.20
+    torch: 2.13.0+cu130
+    cuda: '13.0'
+    cudnn: 92000
+    lightning: 2.6.6
+    triton: 3.7.1
+    transformers: 5.14.1
+    tokenizers: 0.22.2
+    numpy: 2.2.6
+    mamba_ssm: 2.3.2.post1 (RTX6000_mamba3)
+  versions_checked: 2026-11-30, unchanged
