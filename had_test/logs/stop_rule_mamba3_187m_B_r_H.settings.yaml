@@ -1,5 +1,6 @@
 result: stop_rule_mamba3_187m_B_r_H.csv (same folder)
 recorded_on: '2026-11-29'
+updated_on: 2026-11-30 (shard range and crawl coverage of the first 8.1B, git commits)
 csv_columns:
   tap: the 19 taps that need an online Hadamard transform (SPEC_HAD in had_quant.py), data-flow order
   r_<N>B: M(N) / M(N/2); M = raw kurtosis mu4/sigma^4 of the tap, averaged over the 12 layers (one site for resid_final and
@@ -9,6 +10,7 @@ csv_columns:
   made_from:
   - stop_rule_mamba3_187m_B.json
   - stop_rule_reference.json
+  reproduced_by: RTX6000_had_test/had_test/r_h_table.py mamba3_187m_B (byte-identical, 2026-11-30)
 model:
   description: 'Mamba-3 MIMO 187M (Model B: control group, no extra loss term)'
   hparams:
@@ -184,12 +186,14 @@ data:
     dtype: uint32
     md5_full: 71ced92a3038ffc5c974c004f6220322
     md5_first_8.1B_tokens: cfe9e3bdb21e3f1165eb69d48b5c0801
-    first_8.1B: sample/10BT 000-012, job 867039 (12 CPUs, 11 tokenizer processes)
+    first_8.1B: sample/10BT 000-010 and the first ~7% of 011 (each shard holds about 0.73B Llama-3.1 tokens; 012 is listed
+      in config_187m.yaml but never reached), job 867039 (12 CPUs, 11 tokenizer processes)
     next_8.1B: appended by job 879311 from 13 sample/100BT shards (000_00000-000_00009, 001_00000-001_00002) without the documents
       also in sample/10BT (dedup_shards.py)
-    crawl_coverage: 'first 8.1B: all 95 CommonCrawl dumps (2013-2024); next 8.1B: only the dumps of file groups
-      000 and 001 (about 21 dumps; crawl years 2013, 2014, 2017, 2020, 2023), because the sample files are grouped
-      by dump. Document length and edu score are the same in all groups (checked 2026-11-29)'
+    crawl_coverage: 'first 8.1B: 83 of the 95 CommonCrawl dumps in sample/10BT (crawl years 2013-2024); next 8.1B: only the
+      dumps of file prefixes 000 and 001 (about 21 dumps; crawl years 2013, 2014, 2017, 2020, 2023), because the sample files
+      are grouped by dump. Document length and edu score are the same for all prefixes (checked 2026-11-29; first-8.1B count
+      corrected 2026-11-30)'
   valid_bin:
     path: /work/m314510193/mamba3_fineweb/valid.bin
     md5: 4320a8a5661172b467e3576afb7e05c5
@@ -218,15 +222,17 @@ evaluation:
     rule_2: H(N) >= 0.9 H(100B) for every tap with H(100B) > 0
     rule_3: ppl_improve(N) > 0.9 x 0.05562 (fused vs fused + online, FineWeb-Edu); only if rules 1 and 2 hold
 code:
-  mamba3_training: 'git 2805178 (master) + uncommitted: llm.py, pretokenize.py, submit.sh, submit_pretokenize.sh, train.py
-    modified; config_187m.yaml, dedup_shards.py untracked'
+  mamba3_training: git 0e9d456 (master, committed 2026-11-29 21:52); its files are identical to the snapshot, i.e. to the
+    code of job 879424
   RTX6000_mamba3: git 9d570f0 (nano), the model code of training; only mamba2.py is modified, and Model B builds only Mamba3
     layers
-  RTX6000_had_test: git 72c1ba9 (had_test_rtx6000) + uncommitted evaluation files
+  RTX6000_had_test: git 720d31b (had_test_rtx6000, committed 2026-11-29 22:02); its evaluation files are identical to the
+    snapshot
   snapshot:
     file: stop_rule_mamba3_187m_B_code_snapshot.tar.gz (same folder)
     md5: 8923a63a59050e20e8ec44ebc9a4a984
-    content: the uncommitted files above as of 2026-11-29 (paths relative to GithubMamba3Train)
+    content: the then-uncommitted files as of 2026-11-29 (paths relative to GithubMamba3Train); all 22 match the commits above
+      (checked 2026-11-30)
 environment:
   conda_env: mamba3 (~/.conda/envs/mamba3), modules miniconda3/26.1.1 and cuda/13.0
   PYTHONPATH: /home/m314510193/GithubMamba3Train/RTX6000_mamba3
