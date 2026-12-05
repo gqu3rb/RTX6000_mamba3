@@ -5,5 +5,9 @@ build/
 *.hip
 *_hip.*
 *.swp
+
 stop_rule_*.log
 stop_rule_*.csv
+
+act_dist_*.log
+act_hist.html

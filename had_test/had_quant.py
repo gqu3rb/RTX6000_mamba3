@@ -13,12 +13,14 @@ Variants of build_model():
     "had" : "noh" plus the fused rotations (folded into the weights) and the online transforms.
 The 6 taps whose transforms are all fused (resid_in, u, out, resid_mid, mlp_in, mlp_out)
 keep BF16 activations; in "had" they still carry the residual rotation Q.
+build_model(..., off=GROUPS keys) removes whole transform groups (both halves) from "had"/"fused".
 """
 import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from fast_hadamard_transform.fast_hadamard_transform_interface import (
     hadamard_transform, hadamard_transform_12N, hadamard_transform_20N)
+from mamba_ssm.utils.tap import tap
 
 MODEL = "state-spaces/mamba3-mimo-187m"
 _KERNEL = {1: hadamard_transform, 12: hadamard_transform_12N, 20: hadamard_transform_20N}
@@ -130,24 +132,59 @@ SPEC_HAD = {
     "resid_final": (None, ("inv", 768)),        # Q fused upstream, online Q^T before gamma_f
     "norm_f_out": (("fwd", 768), None),         # online Q, Q^T is in the tied table E Q^T
 }
-SPEC_NOH = {k: (None, None) for k in SPEC_HAD}
-SPEC_FUSED = {k: SPEC_HAD[k] if k in ("resid_final", "norm_f_out") else (None, None) for k in SPEC_HAD}
+# Transform groups: the online taps of one transform, together with its fused half in
+# fuse_rotations(). Turning a group off removes both halves, so the model stays equivalent.
+GROUPS = {
+    "Q": ("resid_final", "norm_f_out"),        # residual rotation: embedding, in_proj/fc1 columns,
+                                               # out_proj/fc2 rows, and the RMSNorm gammas folded
+    "x": ("x",), "z": ("z",),                  # fused: in_proj z/x rows
+    "B_raw": ("B_raw",), "C_raw": ("C_raw",),  # fused: in_proj B/C rows
+    "ADT": ("ADT",), "C_normed": ("C_normed",),
+    "BC_rope": ("B_rope", "C_rope"),           # cancel each other in C^T B
+    "ssm": ("x_post_mimo", "ssm_mimo_ver_out"),  # one pair around the SSM
+    "z_post_silu": ("z_post_silu",), "y_mimo_ver_ew_mult": ("y_mimo_ver_ew_mult",),
+    "y_pre_outproj": ("y_pre_outproj",),       # fused: out_proj columns
+    "mlp_up": ("mlp_up",), "mlp_gate": ("mlp_gate",),   # fused: fc1 rows
+    "mlp_silu": ("mlp_silu",),
+    "mlp_act": ("mlp_act",),                   # fused: fc2 columns
+}
+GROUP_OF = {name: g for g, names in GROUPS.items() for name in names}
+assert set(GROUP_OF) == set(SPEC_HAD)
+
+
+def variant_groups(variant, off=()):
+    """The transform groups a build_model() variant applies, minus `off`."""
+    if set(off) - set(GROUPS):
+        raise ValueError(f"unknown transform groups {sorted(set(off) - set(GROUPS))}")
+    return {"had": set(GROUPS), "fused": {"Q"}}.get(variant, set()) - set(off)
+
+
+def spec_for(groups):
+    """SPEC_HAD with the online transforms of the groups not in `groups` removed."""
+    return {k: SPEC_HAD[k] if GROUP_OF[k] in groups else (None, None) for k in SPEC_HAD}
+
+
+SPEC_NOH = spec_for(set())
+SPEC_FUSED = spec_for({"Q"})
 
 
 class Online:
     """Hook called at each tap: pre-transform, INT8 quantize (if the tap is in quant), post-transform.
-    quant: True (every tap of spec), False (none), or a set of tap names (bench_taps.py)."""
+    quant: True (every tap of spec), False (none), or a set of tap names (bench_taps.py).
+    The tensor entering the quantizer (after the pre-transform) is passed to tap() under the tap
+    name, whether or not this tap quantizes: activation statistics for had_test/act_dist.py."""
 
     def __init__(self, spec, hads, quant=True):
         self.spec, self.hads = spec, hads
         self.quant = set(spec) if quant is True else set(quant or ())
 
-    def __call__(self, name, t):
+    def __call__(self, name, t, layer=None):
         if name not in self.spec:
             return t
         pre, post = self.spec[name]
         if pre is not None:
             t = self._apply(pre, t)
+        tap(name, t, layer)
         if name in self.quant:
             t = quant_int8(t)
         if post is not None:
@@ -162,16 +199,17 @@ class Online:
 class HookedGatedMLP(nn.Module):
     """mamba_ssm.modules.mlp.GatedMLP with the four SwiGLU taps."""
 
-    def __init__(self, mlp, online):
+    def __init__(self, mlp, online, layer=None):
         super().__init__()
         self.fc1, self.fc2, self.activation, self.online = mlp.fc1, mlp.fc2, mlp.activation, online
+        self.layer = layer
 
     def forward(self, x):
         up, gate = self.fc1(x).chunk(2, dim=-1)
-        up = self.online("mlp_up", up)
-        gate = self.online("mlp_gate", gate)
-        s = self.online("mlp_silu", self.activation(gate))
-        return self.fc2(self.online("mlp_act", up * s))
+        up = self.online("mlp_up", up, self.layer)
+        gate = self.online("mlp_gate", gate, self.layer)
+        s = self.online("mlp_silu", self.activation(gate), self.layer)
+        return self.fc2(self.online("mlp_act", up * s, self.layer))
 
 
 class HookedFinalNorm(nn.Module):
@@ -186,7 +224,7 @@ class HookedFinalNorm(nn.Module):
         return self.norm.weight
 
     def forward(self, residual):
-        r = self.online("resid_final", residual)
+        r = self.online("resid_final", residual)          # model-level taps: no layer index
         return self.online("norm_f_out", self.norm(r.to(self.norm.weight.dtype)))
 
 
@@ -221,38 +259,52 @@ class Int8Embedding(nn.Module):
 
 
 @torch.no_grad()
-def fuse_rotations(model, hads, per_site=True):
-    """Fold the offline halves of every transform into the weights (fp32, before quantizing).
-    per_site=False folds only the residual rotation Q and the RMSNorm gammas ("fused" variant)."""
+def fuse_rotations(model, hads, per_site=True, groups=None):
+    """Fold the offline halves of the transforms of `groups` (GROUPS keys) into the weights
+    (fp32, before quantizing). groups=None: every group, or with per_site=False only the residual
+    rotation Q and the RMSNorm gammas ("fused" variant)."""
+    if groups is None:
+        groups = set(GROUPS) if per_site else {"Q"}
+    on = groups.__contains__
     Q = hads[768].M                              # residual stream r -> Q r
     H64, H128, H1280, H1536 = (hads[d].M for d in (64, 128, 1280, 1536))
     bb = model.backbone
     E = bb.embedding.weight                      # tied with lm_head: logits = (E Q^T)(Q z)
-    E.copy_(E @ Q.T)
+    if on("Q"):
+        E.copy_(E @ Q.T)
     for layer in bb.layers:
         mx, mlp = layer.mixer, layer.mlp
         di, ng = mx.d_inner, mx.d_state * mx.num_bc_heads * mx.mimo_rank
         W = mx.in_proj.weight                    # fold gamma of the pre-norm, undo Q
-        W.copy_((W * layer.norm.weight.float()[None, :]) @ Q.T)
-        layer.norm.weight.fill_(1.0)
-        if per_site:
-            for lo in (0, di):                   # z, x rows: per-head H_64
+        if on("Q"):
+            W.copy_((W * layer.norm.weight.float()[None, :]) @ Q.T)
+            layer.norm.weight.fill_(1.0)
+        for g, lo in (("z", 0), ("x", di)):      # z, x rows: per-head H_64
+            if on(g):
                 blk = W[lo:lo + di].view(mx.nheads, mx.headdim, -1)
                 blk.copy_(torch.einsum("pq,hqd->hpd", H64, blk))
-            for lo in (2 * di, 2 * di + ng):     # B, C rows: per-rank H_128
+        for g, lo in (("B_raw", 2 * di), ("C_raw", 2 * di + ng)):   # B, C rows: per-rank H_128
+            if on(g):
                 blk = W[lo:lo + ng].view(-1, mx.d_state, W.shape[1])
                 blk.copy_(torch.einsum("pq,gqd->gpd", H128, blk))
-        Wo = mx.out_proj.weight                  # y_pre_outproj: online H_1536; output side: Q
-        Wo.copy_(Q @ Wo @ H1536.T if per_site else Q @ Wo)
+        Wo = mx.out_proj.weight                  # output side: Q; y_pre_outproj: online H_1536
+        if on("Q"):
+            Wo.copy_(Q @ Wo)
+        if on("y_pre_outproj"):
+            Wo.copy_(Wo @ H1536.T)
         W1 = mlp.fc1.weight                      # fold gamma of norm2, undo Q
-        W1.copy_((W1 * layer.norm2.weight.float()[None, :]) @ Q.T)
-        layer.norm2.weight.fill_(1.0)
+        if on("Q"):
+            W1.copy_((W1 * layer.norm2.weight.float()[None, :]) @ Q.T)
+            layer.norm2.weight.fill_(1.0)
         hid = W1.shape[0] // 2
-        if per_site:
-            for lo in (0, hid):                  # up, gate rows: M^T (online undo applies M)
+        for g, lo in (("mlp_up", 0), ("mlp_gate", hid)):   # up, gate rows: M^T (online undo applies M)
+            if on(g):
                 W1[lo:lo + hid].copy_(H1280.T @ W1[lo:lo + hid])
-        W2 = mlp.fc2.weight                      # mlp_act: online H_1280; output side: Q
-        W2.copy_(Q @ W2 @ H1280.T if per_site else Q @ W2)
+        W2 = mlp.fc2.weight                      # output side: Q; mlp_act: online H_1280
+        if on("Q"):
+            W2.copy_(Q @ W2)
+        if on("mlp_act"):
+            W2.copy_(W2 @ H1280.T)
 
 
 @torch.no_grad()
@@ -270,9 +322,9 @@ def quantize_weights(model, dtype):
 
 def install_hooks(model, online):
     bb = model.backbone
-    for layer in bb.layers:
+    for i, layer in enumerate(bb.layers):
         layer.mixer.online = online
-        layer.mlp = HookedGatedMLP(layer.mlp, online)
+        layer.mlp = HookedGatedMLP(layer.mlp, online, layer=i)
     bb.norm_f = HookedFinalNorm(bb.norm_f, online)
 
 
@@ -310,19 +362,20 @@ def _to_dtype(model, dtype):
     return model
 
 
-def build_model(variant, device="cuda", dtype=torch.bfloat16, quant=True, model=MODEL):
+def build_model(variant, device="cuda", dtype=torch.bfloat16, quant=True, model=MODEL, off=()):
     """variant in ("bf16", "noh", "fused", "had"). quant=False keeps fp weights and activations
     (only the transforms remain), which check.py uses for the equivalence test.
-    model: HF name or a local folder (e.g. mamba3_training/export_hf.py output)."""
+    model: HF name or a local folder (e.g. mamba3_training/export_hf.py output).
+    off: GROUPS keys whose transforms (fused and online halves) are left out of "had"/"fused"."""
     from mamba_ssm.models.mixer_seq_simple import MambaLMHeadModel
+    groups = variant_groups(variant, off)
     if variant == "bf16":                        # exactly how lm-eval / generation load it
         return MambaLMHeadModel.from_pretrained(model, device=device, dtype=dtype).eval()
     model = MambaLMHeadModel.from_pretrained(model, device=device, dtype=torch.float32).eval()
     hads = make_hads(device)
-    if variant in ("fused", "had"):              # in fp32, before any rounding
-        fuse_rotations(model, hads, per_site=(variant == "had"))
-    spec = {"had": SPEC_HAD, "fused": SPEC_FUSED}.get(variant, SPEC_NOH)
-    install_hooks(model, Online(spec, hads, quant))
+    if groups:                                   # in fp32, before any rounding
+        fuse_rotations(model, hads, groups=groups)
+    install_hooks(model, Online(spec_for(groups), hads, quant))
     if quant:
         quantize_weights(model, dtype)           # after install_hooks: swaps fc1/fc2 of the hooked MLP
     return _to_dtype(model, dtype)

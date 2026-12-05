@@ -505,7 +505,7 @@ import torch
 import torch.nn as nn
 import torch.nn.functional as F
 from einops import rearrange, repeat
-from mamba_ssm.utils.tap import tap
+from mamba_ssm.utils.tap import tap, is_active as tap_is_active
 
 
 def heavy_tail_activation(x: torch.Tensor) -> torch.Tensor:
@@ -804,7 +804,7 @@ class Mamba3(nn.Module):
     # ------------------------------------------------------------------------------
     def _q(self, name, t):
         """Apply the experiment hook at tap `name` (identity when self.online is None)."""
-        return t if self.online is None else self.online(name, t)
+        return t if self.online is None else self.online(name, t, layer=self.layer_idx)
 
     def _rope_halved(self, v, theta):
         """v: (b, l, r, h, N); theta: (b, l, h, S). Rotate pairs (i, i + N/2) for i < S."""
@@ -823,43 +823,61 @@ class Mamba3(nn.Module):
         where X[r] = x * mimo_x[r] (x_post_mimo); k_state/v_state carry B_{t-1}, X_{t-1}.
         """
         R, H, P, G = self.mimo_rank, self.nheads, self.headdim, self.num_bc_heads
-        L = u.shape[1]
+        L, lyr = u.shape[1], self.layer_idx
+        # tap(name, t, layer) only observes (had_test/act_dist.py) and returns t unchanged, so
+        # every value below is computed exactly as without it.
+        tap("u", u, lyr)
         z, x, B, C, dd_dt, dd_A, trap, ang = torch.split(
             self.in_proj(u),
             [self.d_inner, self.d_inner, self.d_state * G * R, self.d_state * G * R,
              H, H, H, self.num_rope_angles],
             dim=-1)
+        tap("dd_dt", dd_dt, lyr)
+        tap("dd_A", dd_A, lyr)
+        tap("trap_raw", trap, lyr)
+        tap("angles_raw", ang, lyr)
         z = self._q("z", rearrange(z, "b l (h p) -> b l h p", p=P).float())
         x = self._q("x", rearrange(x, "b l (h p) -> b l h p", p=P).float())
         B = self._q("B_raw", rearrange(B, "b l (r g n) -> b l r g n", r=R, g=G).float())
         C = self._q("C_raw", rearrange(C, "b l (r g n) -> b l r g n", r=R, g=G).float())
 
-        A = torch.clamp(-heavy_tail_activation(dd_A.float()), max=-self.A_floor)
-        DT = F.softplus(dd_dt.float() + self.dt_bias.float())             # (b, l, h)
-        alpha = torch.exp(self._q("ADT", A * DT))
+        A = tap("A", torch.clamp(-heavy_tail_activation(dd_A.float()), max=-self.A_floor), lyr)
+        dt_biased = tap("dt_biased", dd_dt.float() + self.dt_bias.float(), lyr)   # softplus input
+        DT = tap("DT", F.softplus(dt_biased), lyr)                         # (b, l, h)
+        alpha = tap("alpha", torch.exp(self._q("ADT", A * DT)), lyr)
         lam = torch.sigmoid(trap.float())
         beta, gamma = (1 - lam) * DT * alpha, lam * DT
+        tap("beta", beta, lyr)
+        tap("gamma", gamma, lyr)
 
-        B = self.B_norm(B)
+        B = tap("B_normed", self.B_norm(B), lyr)
         C = self._q("C_normed", self.C_norm(C))
         # groups -> heads, then the per-(head, rank) bias, which comes before RoPE
-        B = B.repeat_interleave(H // G, dim=3) + self.B_bias.float().permute(1, 0, 2)
-        C = C.repeat_interleave(H // G, dim=3) + self.C_bias.float().permute(1, 0, 2)
+        B = tap("B_biased", B.repeat_interleave(H // G, dim=3) + self.B_bias.float().permute(1, 0, 2), lyr)
+        C = tap("C_biased", C.repeat_interleave(H // G, dim=3) + self.C_bias.float().permute(1, 0, 2), lyr)
         # cumulative RoPE angle, continuing from angle_state: theta_t += tanh(ang_t) * pi * dt_t
-        inc = torch.tanh(ang.float()).unsqueeze(2) * math.pi * DT.unsqueeze(-1)  # (b, l, h, S)
-        theta = angle_state.unsqueeze(1) + torch.cumsum(inc, dim=1)
+        inc = tap("angles_inc", torch.tanh(ang.float()).unsqueeze(2) * math.pi * DT.unsqueeze(-1), lyr)
+        theta = angle_state.unsqueeze(1) + torch.cumsum(inc, dim=1)       # (b, l, h, S)
+        if tap_is_active():   # recorded mod 2*pi like nano's angle kernel; theta itself is not reduced
+            tap("angles_cumsum", torch.remainder(theta, 2 * math.pi), lyr)
         B = self._q("B_rope", self._rope_halved(B, theta))                 # (b, l, r, h, N)
         C = self._q("C_rope", self._rope_halved(C, theta))
 
         X = self._q("x_post_mimo", x.unsqueeze(2) * self.mimo_x.float().permute(1, 0, 2))
-        Zs = self._q("z_post_silu", F.silu(z.unsqueeze(2) * self.mimo_z.float().permute(1, 0, 2)))
+        z_post_mimo = tap("z_post_mimo", z.unsqueeze(2) * self.mimo_z.float().permute(1, 0, 2), lyr)
+        Zs = self._q("z_post_silu", F.silu(z_post_mimo))
         D = self.D.float()[:, None]                                        # (h, 1)
 
         h, B_prev, X_prev, ys = ssm_state, k_state, v_state, []
         for t in range(L):
+            u_gamma = torch.einsum("brhp,brhn->bhpn", X[:, t] * gamma[:, t, None, :, None], B[:, t])
+            tap("ssm_u_gamma", u_gamma, lyr)                                # (b, h, p, n)
+            if tap_is_active():   # ssm_u = sum_r X[r] B[r]^T; recorded only, not used below
+                tap("ssm_u", u_gamma / gamma[:, t, :, None, None], lyr)    # (b, h, p, n)
             h = (alpha[:, t, :, None, None] * h
-                 + torch.einsum("brhp,brhn->bhpn", X[:, t] * gamma[:, t, None, :, None], B[:, t])
+                 + u_gamma
                  + torch.einsum("brhp,brhn->bhpn", X_prev * beta[:, t, None, :, None], B_prev))
+            tap("ssm_state", h, lyr)                                       # (b, h, p, n)
             ys.append(torch.einsum("bhpn,brhn->brhp", h, C[:, t]) + D * X[:, t])
             B_prev, X_prev = B[:, t], X[:, t]
         angle_state.copy_(theta[:, -1])
@@ -871,7 +889,7 @@ class Mamba3(nn.Module):
         y = self._q("y_mimo_ver_ew_mult", y * Zs)
         y = torch.einsum("blrhp,hrp->blhp", y, self.mimo_o.float())
         y = self._q("y_pre_outproj", rearrange(y, "b l h p -> b l (h p)"))
-        return self.out_proj(y.to(u.dtype))
+        return tap("out", self.out_proj(y.to(u.dtype)), lyr)
 
     def step(self, u, angle_state, ssm_state, k_state, v_state, **kwargs):
         """One decode token. u: (b, d_model) or (b, 1, d_model). States are updated in place."""

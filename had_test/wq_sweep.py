@@ -123,10 +123,12 @@ def gptq(w, H, bits, percdamp=0.01):
     return Q
 
 
-def fineweb_tokens(tok, shard, n_tok):
-    """BOS + document, documents concatenated, from one FineWeb-Edu shard of the HF cache."""
+def fineweb_tokens(tok, shard, n_tok, root=None):
+    """BOS + document, documents concatenated, from one FineWeb-Edu shard of the HF cache
+    (or of another HF-style download folder `root`, e.g. /work/m314510193/hf_fineweb_edu)."""
     import pyarrow.parquet as pq
-    f = sorted(glob.glob(os.path.join(os.environ["HF_HOME"], "hub/datasets--HuggingFaceFW--fineweb-edu",
+    root = root or os.path.join(os.environ["HF_HOME"], "hub")
+    f = sorted(glob.glob(os.path.join(root, "datasets--HuggingFaceFW--fineweb-edu",
                                       f"snapshots/*/sample/10BT/{shard}_00000.parquet")))[0]
     ids = []
     for b in pq.ParquetFile(f).iter_batches(batch_size=256, columns=["text"]):
