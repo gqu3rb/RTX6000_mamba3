@@ -878,7 +878,10 @@ class Mamba3(nn.Module):
                  + u_gamma
                  + torch.einsum("brhp,brhn->bhpn", X_prev * beta[:, t, None, :, None], B_prev))
             tap("ssm_state", h, lyr)                                       # (b, h, p, n)
-            ys.append(torch.einsum("bhpn,brhn->brhp", h, C[:, t]) + D * X[:, t])
+            # two hooks, as LightMamba keeps two copies of h: one read by C h now, one carried to t+1
+            h_out = self._q("ssm_state_out", h)
+            h = self._q("ssm_state", h)
+            ys.append(torch.einsum("bhpn,brhn->brhp", h_out, C[:, t]) + D * X[:, t])
             B_prev, X_prev = B[:, t], X[:, t]
         angle_state.copy_(theta[:, -1])
         ssm_state.copy_(h)
